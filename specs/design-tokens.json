@@ -1,0 +1,50 @@
+{
+  "brand": {
+    "name": "Casa Sofía",
+    "tagline": "Cartagena de Barrio · Colombia",
+    "secondarySeal": "Caleta Sofía",
+    "paletteTheme": "Plaza de Barrio & Alegría Costeña",
+    "version": "2.1.0"
+  },
+  "colors": {
+    "primary": {
+      "colonialIndigo": "#234B7A",
+      "indigoDark": "#19375C"
+    },
+    "secondary": {
+      "cayenaRed": "#C94A38"
+    },
+    "accent": {
+      "mangoGold": "#E6A82E"
+    },
+    "surfaces": {
+      "parchmentSand": "#F5EFE4",
+      "chalkWarm": "#FBF8F3",
+      "stoneSand": "#E7DEC8"
+    },
+    "text": {
+      "sepiaInk": "#2B2623",
+      "mutedEarth": "#615850",
+      "inverseWhite": "#FFFFFF"
+    },
+    "semantic": {
+      "success": "#2D6A4F",
+      "successBg": "#E3F1EA",
+      "error": "#C9312C",
+      "errorBg": "#FDECEB"
+    }
+  },
+  "typography": {
+    "fontFamilies": {
+      "display": "'Fraunces', Georgia, serif",
+      "sans": "'Plus Jakarta Sans', system-ui, sans-serif"
+    }
+  },
+  "layout": {
+    "gridBase": "8px",
+    "desktopMaxWidth": "1280px",
+    "desktopCanvas": "1440px",
+    "mobileCanvas": "390px",
+    "touchTargetMinHeight": "44px"
+  }
+}

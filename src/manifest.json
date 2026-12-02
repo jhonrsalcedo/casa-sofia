@@ -1,0 +1,19 @@
+{
+  "name": "Casa Sofía — Cartagena de Barrio, Colombia",
+  "short_name": "Casa Sofía",
+  "description": "Guía editorial de slow travel, rutas seguras a pie y tarifas justas en pesos colombianos (COP) en Cartagena de Indias.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5EFE4",
+  "theme_color": "#234B7A",
+  "orientation": "portrait",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "./logo-oficial.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

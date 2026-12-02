@@ -1,0 +1,224 @@
+/* Casa Sofía — Estilos de componentes editoriales («Plaza de Barrio & Alegría Costeña») */
+
+:root {
+  --cs-primary: #234b7a;
+  --cs-primary-hover: #19375c;
+  --cs-secondary: #c94a38;
+  --cs-accent: #e6a82e;
+  --cs-accent-soft: #f7e7c4;
+  --cs-bg-pergamino: #f5efe4;
+  --cs-surface-tiza: #fbf8f3;
+  --cs-surface-piedra: #e7dec8;
+  --cs-text-sepia: #2b2623;
+  --cs-text-tierra: #615850;
+  --cs-success-text: #2d6a4f;
+  --cs-success-bg: #e3f1ea;
+  --cs-error-text: #c9312c;
+  --cs-error-bg: #fdeceb;
+}
+
+.newsletter-section {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+}
+
+@media (min-width: 640px) {
+  .newsletter-section {
+    padding: 0 2rem 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .newsletter-section {
+    padding: 0 3rem 6rem;
+  }
+}
+
+.newsletter-card {
+  background-color: var(--cs-surface-tiza);
+  border: 1px solid var(--cs-surface-piedra);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 24px -8px rgba(43, 38, 35, 0.08);
+}
+
+@media (min-width: 768px) {
+  .newsletter-card {
+    padding: 2.75rem 3rem;
+  }
+}
+
+.newsletter-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cs-secondary);
+}
+
+.newsletter-title {
+  margin-top: 0.5rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  color: var(--cs-text-sepia);
+  text-wrap: balance;
+}
+
+.newsletter-desc {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--cs-text-tierra);
+}
+
+.newsletter-form {
+  margin-top: 1.75rem;
+}
+
+/* Móvil: campos y botón apilados al 100% */
+.newsletter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* Escritorio: campos en fila */
+@media (min-width: 768px) {
+  .newsletter-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .newsletter-field-name {
+    flex: 1 1 0%;
+  }
+
+  .newsletter-field-email {
+    flex: 1.4 1 0%;
+  }
+
+  .newsletter-btn {
+    flex: 0 0 auto;
+    min-width: 10.5rem;
+  }
+}
+
+.newsletter-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  color: var(--cs-text-sepia);
+  background-color: #ffffff;
+  border: 1px solid var(--cs-surface-piedra);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.newsletter-input::placeholder {
+  color: var(--cs-text-tierra);
+  opacity: 0.75;
+}
+
+.newsletter-input:focus-visible {
+  outline: none;
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px rgba(35, 75, 122, 0.18);
+}
+
+.newsletter-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cs-primary);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+@media (min-width: 768px) {
+  .newsletter-btn {
+    width: auto;
+  }
+}
+
+.newsletter-btn:hover {
+  background-color: var(--cs-primary-hover);
+}
+
+.newsletter-btn:focus-visible {
+  outline: 2px solid var(--cs-primary);
+  outline-offset: 2px;
+}
+
+.newsletter-privacy {
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--cs-text-tierra);
+}
+
+.newsletter-checkbox {
+  margin-top: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--cs-primary);
+  cursor: pointer;
+}
+
+.newsletter-privacy a {
+  color: var(--cs-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.newsletter-privacy a:hover {
+  color: var(--cs-primary-hover);
+}
+
+.newsletter-feedback {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  border-radius: 8px;
+}
+
+.newsletter-feedback:empty {
+  display: none;
+}
+
+.newsletter-feedback.is-success {
+  padding: 0.75rem 1rem;
+  color: var(--cs-success-text);
+  background-color: var(--cs-success-bg);
+  border: 1px solid rgba(45, 106, 79, 0.25);
+}
+
+.newsletter-feedback.is-duplicate {
+  padding: 0.75rem 1rem;
+  color: var(--cs-text-sepia);
+  background-color: var(--cs-accent-soft);
+  border: 1px solid var(--cs-accent);
+}
+
+.newsletter-feedback.is-error {
+  padding: 0.75rem 1rem;
+  color: var(--cs-error-text);
+  background-color: var(--cs-error-bg);
+  border: 1px solid rgba(201, 49, 44, 0.25);
+}

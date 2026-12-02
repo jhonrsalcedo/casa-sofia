@@ -1,0 +1,17 @@
+# macOS & Google Drive
+.DS_Store
+Icon?
+._*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+src/js/config.js
+
+# Dependencies & build
+node_modules/
+dist/
+
+# Logs
+*.log
