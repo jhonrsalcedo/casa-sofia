@@ -17,6 +17,10 @@
   --cs-error-bg: #fdeceb;
 }
 
+html {
+  scroll-padding-top: 92px;
+}
+
 .newsletter-section {
   width: 100%;
   max-width: 80rem;
@@ -222,3 +226,205 @@
   background-color: var(--cs-error-bg);
   border: 1px solid rgba(201, 49, 44, 0.25);
 }
+
+/* Capas, Parallax Slow Travel (60 fps) y Micro-transiciones */
+.parallax-layer {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.parallax-photo {
+  will-change: transform;
+  transform: scale(1.08) translate3d(0, var(--parallax-y, 0px), 0);
+  transition: transform 120ms linear;
+}
+
+.editorial-card:hover .editorial-photo-wrap img.parallax-photo {
+  transform: scale(1.11) translate3d(0, var(--parallax-y, 0px), 0);
+}
+
+html.has-reveal-js .section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.has-reveal-js .section-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.scene-fade {
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-fade.is-switching {
+  opacity: 0.45;
+  transform: translate3d(0, 6px, 0);
+}
+
+.editorial-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cs-surface-piedra);
+}
+
+.editorial-photo-wrap img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms ease;
+}
+
+.editorial-card:hover .editorial-photo-wrap img {
+  transform: scale(1.03);
+}
+
+.map-pin {
+  cursor: pointer;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.map-pin.is-active .map-pin-ring {
+  fill-opacity: 0.34;
+  stroke: #234b7a;
+  stroke-width: 2;
+}
+
+/* Mapa Leaflet con tono editorial «Papel Pergamino» */
+.cs-leaflet-map {
+  width: 100%;
+  height: 360px;
+  border-radius: 10px;
+  border: 1px solid var(--cs-surface-piedra);
+  background-color: #eae2d0;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .cs-leaflet-map {
+    height: 410px;
+  }
+}
+
+.cs-leaflet-map .leaflet-tile-pane {
+  filter: sepia(0.16) saturate(0.85) brightness(1.01) contrast(0.97);
+}
+
+.cs-leaflet-map .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(251, 248, 243, 0.85) !important;
+  color: var(--cs-text-tierra);
+}
+
+.cs-map-marker {
+  background: transparent;
+  border: 0;
+}
+
+.cs-pin-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-10px, -50%);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cs-pin-wrap.is-left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 10px), -50%);
+}
+
+.cs-pin-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--cs-secondary);
+  border: 2.5px solid var(--cs-surface-tiza);
+  box-shadow: 0 2px 8px rgba(43, 38, 35, 0.25);
+  flex-shrink: 0;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease;
+}
+
+.cs-pin-label {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: var(--cs-surface-tiza);
+  border: 1px solid var(--cs-surface-piedra);
+  color: var(--cs-text-sepia);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(43, 38, 35, 0.12);
+}
+
+.cs-pin-wrap.is-active .cs-pin-dot {
+  background-color: var(--cs-primary);
+  transform: scale(1.22);
+  box-shadow: 0 0 0 6px rgba(35, 75, 122, 0.2);
+}
+
+.cs-pin-wrap.is-active .cs-pin-label {
+  background-color: var(--cs-text-sepia);
+  border-color: var(--cs-text-sepia);
+  color: var(--cs-surface-tiza);
+}
+
+.cs-origin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: var(--cs-accent);
+  border: 2.5px solid var(--cs-surface-tiza);
+  box-shadow: 0 2px 6px rgba(43, 38, 35, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .parallax-layer,
+  .parallax-photo {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  html.has-reveal-js .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .scene-fade,
+  .editorial-card,
+  .editorial-photo-wrap img,
+  .map-pin,
+  .rhythm-pill {
+    transition: none !important;
+  }
+
+  .editorial-card:hover,
+  .editorial-card:hover .editorial-photo-wrap img,
+  .map-pin:hover {
+    transform: none !important;
+  }
+}
+
+/* Primera capa legal discreta en formularios */
+.legal-first-layer {
+  margin-top: 0.75rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--cs-surface-piedra);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--cs-text-tierra);
+}
+
+.legal-first-layer a {
+  color: var(--cs-primary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+

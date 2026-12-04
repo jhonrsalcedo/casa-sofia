@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth scroll-pt-[92px]">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#234B7A" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo-oficial.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -78,6 +79,9 @@
       </div>
       <h1 class="text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.15] tracking-[-0.02em] font-semibold text-sepia max-w-3xl">Barrio Manga: El Refugio Republicano</h1>
       <p class="mt-4 text-[17px] sm:text-[18px] leading-[1.58] text-tierra max-w-[65ch]">Una isla conectada por puentes donde el afán no existe. Quintas históricas con jardines de almendros, brisa continua frente a la bahía de Cartagena y tardes vecinales sin acoso comercial.</p>
+      <div data-parallax="0.06" class="parallax-layer editorial-photo-wrap mt-8 rounded-xl border border-piedra h-64 sm:h-80 w-full">
+        <img src="img-casa-sofia/Manga/8cb62e12-031c-4734-beb0-75f5939b7a62.webp" alt="Quinta republicana con buganvillas frente a la bahía de Manga, Cartagena de Indias" class="w-full h-full object-cover" fetchpriority="high" />
+      </div>
     </section>
 
     <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-20">
@@ -99,7 +103,12 @@
             <h2 class="text-[28px] sm:text-[32px] leading-[1.24] font-medium text-sepia">Tres paradas indispensables sin prisa</h2>
             <div class="space-y-5">
               <div class="editorial-card p-6"><h3 class="text-[20px] font-medium text-sepia">1. Paseo Peatonal de la Bahía (Avenida Miramar) · <span class="text-tierra tabular-nums text-[15px]">5:15 PM · Entrada libre</span></h3><p class="mt-2 text-[15px] text-tierra">Sendero arbolado frente al agua con vista abierta hacia la bahía, sin ruido de tráfico ni vendedores insistentes.</p></div>
-              <div class="editorial-card p-6"><h3 class="text-[20px] font-medium text-sepia">2. Casa Román (Arquitectura Mudéjar-Republicana) · <span class="text-tierra tabular-nums text-[15px]">5:45 PM · Vista exterior</span></h3><p class="mt-2 text-[15px] text-tierra">Joya arquitectónica de principios del siglo XX sobre la Avenida Miramar con arcos moriscos y celosías.</p></div>
+              <div class="editorial-card overflow-hidden">
+                <div class="editorial-photo-wrap h-52 w-full border-b border-piedra">
+                  <img src="img-casa-sofia/Manga/IMG_6962.webp" alt="Fachada blanca mudéjar de Casa Román en el Barrio Manga, Cartagena de Indias" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div class="p-6"><h3 class="text-[20px] font-medium text-sepia">2. Casa Román (Arquitectura Mudéjar-Republicana) · <span class="text-tierra tabular-nums text-[15px]">5:45 PM · Vista exterior</span></h3><p class="mt-2 text-[15px] text-tierra">Joya arquitectónica de principios del siglo XX sobre la Avenida Miramar con arcos moriscos y celosías.</p></div>
+              </div>
               <div class="editorial-card p-6"><h3 class="text-[20px] font-medium text-sepia">3. Los fritos del Parque Lácides Segovia · <span class="text-manglar tabular-nums text-[15px]">6:15 PM · $4.000 – $8.000 COP</span></h3><p class="mt-2 text-[15px] text-tierra">Arepa de huevo, carimañola y jugo de corozo frío preparados al momento por cocineras tradicionales del barrio.</p></div>
             </div>
           </section>
@@ -110,7 +119,7 @@
             <h2 class="text-[24px] font-medium text-sepia">Ficha Práctica · Manga</h2>
             <dl class="space-y-3.5 text-[14px] tabular-nums">
               <div class="flex justify-between"><dt class="text-tierra">Mejor franja horaria:</dt><dd class="font-bold text-sepia">4:00 PM – 6:45 PM</dd></div>
-              <div class="flex justify-between"><dt class="text-tierra">Nivel de tranquilidad:</dt><dd class="font-bold text-manglar">9 / 10 (Muy Alto)</dd></div>
+              <div class="flex justify-between"><dt class="text-tierra">Ambiente:</dt><dd class="font-bold text-manglar">Residencial y tranquilo</dd></div>
               <div class="pt-3 border-t border-piedra">
                 <dt class="text-tierra mb-1">Taxi justo desde Torre del Reloj:</dt>
                 <dd class="p-3 rounded-lg bg-piedra/65 text-indigo-colonial font-bold text-[15px]">~$10.000 COP</dd>
@@ -141,6 +150,9 @@
           <span>Acepto la <a href="privacidad.html" class="underline font-semibold text-indigo-colonial">Política de Privacidad (Ley 1581 / RGPD)</a>.</span>
         </label>
         <button type="submit" class="w-full min-h-[46px] px-5 py-3 rounded-lg bg-cayena text-white text-[14px] font-bold">Solicitar cupo en lista prioritaria</button>
+        <p class="text-[11.5px] leading-[1.45] text-tierra border-t border-piedra pt-2.5">
+          <strong>Información básica:</strong> Responsable: Casa Sofía (Cartagena de Indias). Finalidad: coordinar cupo en caminata piloto (máx. 4 personas). Legitimación: consentimiento. Destinatarios: Supabase. Derechos: <a href="mailto:hola@casasofiacartagena.com" class="underline text-indigo-colonial">hola@casasofiacartagena.com</a> · <a href="privacidad.html" class="underline text-indigo-colonial">Política de Privacidad</a>.
+        </p>
       </form>
       <div id="booking-confirm" class="hidden p-3.5 rounded-lg bg-manglar-bg text-manglar text-[13px] font-semibold">✓ Solicitud registrada. Te enviaremos los horarios disponibles de esta semana.</div>
     </div>
@@ -149,10 +161,15 @@
   <footer class="w-full bg-sepia text-pergamino border-t border-sepia">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
       <span>Casa Sofía · Cartagena de Barrio, Colombia © 2026</span>
-      <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white">Inicio</a>
-        <a href="privacidad.html" class="hover:text-white">Privacidad y Cookies</a>
-      </div>
+      <nav aria-label="Enlaces legales y navegación" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="getsemani.html" class="hover:text-white transition-colors">Getsemaní</a>
+        <a href="boquilla.html" class="hover:text-white transition-colors">La Boquilla</a>
+        <a href="pie-de-la-popa.html" class="hover:text-white transition-colors">Pie de la Popa</a>
+        <a href="aviso-legal.html" class="hover:text-white transition-colors">Aviso Legal</a>
+        <a href="privacidad.html" class="hover:text-white transition-colors">Política de Privacidad</a>
+        <a href="politica-cookies.html" class="hover:text-white transition-colors">Política de Cookies</a>
+      </nav>
     </div>
   </footer>
   <script>
@@ -166,5 +183,7 @@
       });
     }
   </script>
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

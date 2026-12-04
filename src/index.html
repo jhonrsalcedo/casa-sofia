@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth scroll-pt-[92px]">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +11,7 @@
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo-oficial.svg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="css/styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -82,7 +83,7 @@
   <!-- 1. NAVBAR STICKY MINIMALISTA (72px + Menú Móvil Modo Calle) -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-tiza/95 backdrop-blur-md border-b border-piedra">
     <div class="max-w-7xl mx-auto h-[72px] px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-3">
-      <a href="#inicio" class="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-colonial rounded-lg shrink-0" aria-label="Inicio Casa Sofía - Cartagena de Barrio">
+      <a href="#inicio" class="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-colonial rounded-lg shrink-0" aria-label="Casa Sofía Cartagena de Barrio - Inicio">
         <svg class="h-[40px] sm:h-[44px] w-auto" viewBox="0 0 230 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Casa Sofía - Cartagena de Barrio">
           <path d="M8 46V23C8 14.1634 15.1634 7 24 7C32.8366 7 40 14.1634 40 23V46H8Z" stroke="#C94A38" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M12 46V23.5C12 16.5964 17.5964 11 24.5 11C31.4036 11 37 16.5964 37 23.5V46" stroke="#E6A82E" stroke-width="1.6" stroke-linecap="round"/>
@@ -99,8 +100,20 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7" aria-label="Navegación principal">
-        <a href="#barrios" class="text-[14px] font-semibold text-sepia hover:text-indigo-colonial transition-colors py-2">Barrios</a>
-        <a href="manga.html" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial transition-colors py-2">Guía Manga</a>
+        <div class="relative" id="barrios-dropdown-wrap">
+          <button id="barrios-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="barrios-dropdown-menu" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-sepia hover:text-indigo-colonial transition-colors py-2 min-h-[44px]">
+            <span>Barrios</span>
+            <svg class="w-4 h-4 transition-transform duration-200" id="barrios-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="barrios-dropdown-menu" class="hidden absolute left-0 top-full mt-1.5 w-64 rounded-xl bg-tiza border border-piedra shadow-lg p-2 z-50" role="menu">
+            <a href="#barrios" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-sepia hover:bg-pergamino"><span>Ver los 4 barrios piloto</span><span class="text-[11px] text-tierra">Resumen</span></a>
+            <div class="my-1 border-t border-piedra"></div>
+            <a href="manga.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Barrio Manga</span><span class="text-[11px] text-tierra tabular-nums">4:00 PM</span></a>
+            <a href="getsemani.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Getsemaní Profundo</span><span class="text-[11px] text-tierra tabular-nums">8:00 AM</span></a>
+            <a href="boquilla.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>La Boquilla</span><span class="text-[11px] text-tierra tabular-nums">7:00 AM</span></a>
+            <a href="pie-de-la-popa.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Pie de la Popa</span><span class="text-[11px] text-tierra tabular-nums">12:00 PM</span></a>
+          </div>
+        </div>
         <a href="#mapa-seguro" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial transition-colors py-2">Mapa Seguro</a>
         <a href="#calculadora-cop" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial transition-colors py-2">Tarifas COP</a>
         <a href="#cronicas" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial transition-colors py-2">Crónicas</a>
@@ -119,10 +132,12 @@
 
     <nav id="mobile-nav-drawer" class="hidden lg:hidden bg-tiza border-b border-piedra px-5 py-4 space-y-1.5" aria-label="Navegación móvil">
       <a href="#barrios" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Los 4 Barrios Piloto</a>
-      <a href="manga.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-indigo-colonial hover:bg-pergamino">
-        <span>Ficha Detallada: Barrio Manga</span>
-        <span class="text-xs px-2 py-0.5 rounded bg-mango text-sepia font-bold">Destacado</span>
-      </a>
+      <div class="pl-3 space-y-1 border-l-2 border-piedra ml-3">
+        <a href="manga.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Barrio Manga</span><span class="text-xs text-tierra tabular-nums">4:00 PM</span></a>
+        <a href="getsemani.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Getsemaní Profundo</span><span class="text-xs text-tierra tabular-nums">8:00 AM</span></a>
+        <a href="boquilla.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>La Boquilla</span><span class="text-xs text-tierra tabular-nums">7:00 AM</span></a>
+        <a href="pie-de-la-popa.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Pie de la Popa</span><span class="text-xs text-tierra tabular-nums">12:00 PM</span></a>
+      </div>
       <a href="#mapa-seguro" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Mapa Seguro de la Bahía</a>
       <a href="#calculadora-cop" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Calculadora de Tarifas Justas (COP)</a>
       <a href="#cronicas" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Bitácora Viva &amp; Audio Don Emiro</a>
@@ -145,23 +160,23 @@
           </p>
           <div class="mt-7 w-full">
             <span class="block text-[12px] font-bold uppercase tracking-[0.05em] text-tierra mb-2.5">Explora según tu ritmo de viaje:</span>
-            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filtrar barrios por ritmo">
-              <button type="button" data-filter="todos" class="rhythm-pill active-pill shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold bg-indigo-colonial text-white border border-indigo-colonial">Todos los barrios</button>
-              <button type="button" data-filter="brisa-calma" class="rhythm-pill shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Brisa &amp; Calma</button>
-              <button type="button" data-filter="fritos-cafe" class="rhythm-pill shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Fritos &amp; Café de Esquina</button>
-              <button type="button" data-filter="casonas-arte" class="rhythm-pill shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Casonas &amp; Arte Vivo</button>
-              <button type="button" data-filter="amanecer-sin-gente" class="rhythm-pill shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Amanecer Sin Gente</button>
+            <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filtrar barrios por ritmo">
+              <button type="button" role="tab" aria-selected="true" data-filter="todos" class="rhythm-pill active-pill px-4 py-2 rounded-full text-[13px] font-semibold bg-indigo-colonial text-white border border-indigo-colonial">Todos los barrios</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="brisa-calma" class="rhythm-pill px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Brisa &amp; Calma</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="fritos-cafe" class="rhythm-pill px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Fritos &amp; Café de Esquina</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="casonas-arte" class="rhythm-pill px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Casonas &amp; Arte Vivo</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="amanecer-sin-gente" class="rhythm-pill px-4 py-2 rounded-full text-[13px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial">Amanecer Sin Gente</button>
             </div>
           </div>
           <div class="mt-8 flex flex-wrap items-center gap-5">
             <a href="#descargar-mapa" class="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[15px] font-semibold tracking-[0.01em] transition-colors duration-300">Descargar Mapa Offline Gratis</a>
-            <a href="manga.html" class="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-semibold text-indigo-colonial hover:text-cayena transition-colors group">
-              <span>Abrir guía completa de Manga</span>
+            <a id="featured-guide-link" href="manga.html" class="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-semibold text-indigo-colonial hover:text-cayena transition-colors group">
+              <span id="featured-guide-label">Abrir guía completa de Manga</span>
               <span aria-hidden="true" class="group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </div>
           <div class="mt-10 pt-6 w-full border-t border-piedra flex items-center gap-4">
-            <div class="flex -space-x-2.5 shrink-0" aria-hidden="true">
+            <div class="flex -space-x-1.5 shrink-0" aria-hidden="true">
               <span class="w-9 h-9 rounded-full bg-indigo-colonial text-white text-xs font-bold flex items-center justify-center ring-2 ring-pergamino">DE</span>
               <span class="w-9 h-9 rounded-full bg-cayena text-white text-xs font-bold flex items-center justify-center ring-2 ring-pergamino">CM</span>
               <span class="w-9 h-9 rounded-full bg-manglar text-white text-xs font-bold flex items-center justify-center ring-2 ring-pergamino">MV</span>
@@ -170,20 +185,20 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5">
-          <article id="hero-featured-card" class="editorial-card p-5 sm:p-6">
+        <div class="lg:col-span-5 relative">
+          <article id="hero-featured-card" data-parallax="0.05" class="parallax-layer editorial-card scene-fade p-5 sm:p-6 relative z-10 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-3.5">
               <span id="featured-window" class="inline-flex items-center px-3 py-1 rounded-full bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em] tabular-nums">Recomendado · 4:00 PM – 6:45 PM</span>
               <span id="featured-zone" class="text-[12px] font-semibold text-tierra">Isla Interior · Cartagena</span>
             </div>
-            <div class="relative rounded-lg overflow-hidden h-64 w-full bg-piedra">
-              <img id="featured-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFwauDB1smHbUM9yarRGlJg_0IhI3ggZrW-19dhWHG3fvQFptl39q1Qq1iCDUNTlWTcTvT_fe1Ig_pEcpqTWuXcuUKhbsuqF-I9HzY4AzdIDmvSz1sq_Ikt6n1EdDgnv5wI338kiIb19nRGQejwwNyADyckAKIhDvNkVEmRMRWrTecngvCKyqhQkIh3M5vr9S_MSZEtWKGKqrwQUJknAGsoZDzqf4Y7plDznzOQn4" alt="Casona republicana con buganvillas frente a la bahía tranquila de Manga, Cartagena de Indias, al atardecer" class="w-full h-full object-cover transition-transform duration-500 ease-slow-travel hover:scale-105" fetchpriority="high" />
+            <div class="editorial-photo-wrap rounded-lg h-64 w-full">
+              <img id="featured-image" data-parallax-img="0.07" src="img-casa-sofia/Manga/353a508b-8efe-445f-93be-e04ce9d788fc.webp" alt="Paseo peatonal arbolado frente a la bahía tranquila de Manga, Cartagena de Indias, al atardecer" class="parallax-photo w-full h-full object-cover" fetchpriority="high" />
               <span id="featured-spot" class="absolute bottom-3 left-3 bg-tiza/95 backdrop-blur-sm text-indigo-colonial text-[12px] font-bold uppercase tracking-[0.04em] px-3 py-1 rounded-md border border-piedra">Avenida Miramar · Manga</span>
             </div>
             <h2 id="featured-title" class="mt-4 text-[22px] leading-[1.27] font-medium text-sepia">Barrio Manga: El Refugio Republicano</h2>
             <p id="featured-desc" class="mt-2.5 text-[15px] leading-[1.55] text-tierra">Una isla conectada por puentes donde el afán no existe. Camina bajo almendros centenarios frente a la bahía y cierra la tarde con arepa de huevo recién frita en el Parque Lácides Segovia.</p>
             <div class="mt-4 pt-4 border-t border-piedra flex flex-wrap items-center justify-between gap-2.5">
-              <span id="featured-safety" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[13px] font-semibold tabular-nums">✓ Tranquilidad 9/10</span>
+              <span id="featured-safety" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[13px] font-semibold">✓ Ruta vecinal verificada</span>
               <span id="featured-taxi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-piedra/60 text-indigo-colonial text-[13px] font-semibold tabular-nums">Taxi justo: ~$10.000 COP</span>
             </div>
           </article>
@@ -193,7 +208,7 @@
 
     <!-- EL CÓDIGO -->
     <section id="el-codigo" class="w-full bg-tiza border-y border-piedra py-20 lg:py-24">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-2xl">
           <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">El Código Casa Sofía · Colombia</span>
           <h2 class="mt-2 text-[28px] sm:text-[34px] leading-[1.22] font-semibold text-sepia">Otra forma de caminar Cartagena y sentir Colombia</h2>
@@ -226,7 +241,7 @@
     </section>
 
     <!-- 4 BARRIOS PILOTO -->
-    <section id="barrios" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
+    <section id="barrios" class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
         <div class="max-w-2xl">
           <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-indigo-colonial">Cartografía Vecinal · Cartagena de Indias</span>
@@ -237,108 +252,141 @@
       </div>
 
       <div id="neighborhoods-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
-        <article data-rhythm="brisa-calma" class="neighborhood-card editorial-card p-7 flex flex-col justify-between">
+        <article data-rhythm="brisa-calma" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[12px] font-bold tabular-nums">✓ Seguridad Alta (9/10)</span>
+            <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
+              <img data-parallax-img="0.06" src="img-casa-sofia/Manga/8cb62e12-031c-4734-beb0-75f5939b7a62.webp" alt="Quinta republicana con arcos y buganvillas en Barrio Manga, Cartagena de Indias" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Ruta vecinal verificada</span>
             </div>
-            <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Barrio Manga · <span class="text-tierra font-normal">El Refugio Republicano</span></h3>
-            <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Una isla conectada por puentes donde el afán no existe. Camina bajo almendros centenarios frente a la bahía, admira casonas moriscas como Casa Román y cierra la tarde con arepa de huevo recién frita en el Parque Lácides Segovia.</p>
+            <div class="p-7 pb-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
+              </div>
+              <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Barrio Manga · <span class="text-tierra font-normal">El Refugio Republicano</span></h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Una isla conectada por puentes donde el afán no existe. Camina bajo almendros centenarios frente a la bahía, admira casonas moriscas como Casa Román y cierra la tarde con arepa de huevo recién frita en el Parque Lácides Segovia.</p>
+            </div>
           </div>
-          <div class="mt-6 pt-5 border-t border-piedra space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
-              <span>Franja ideal: <strong class="text-sepia">4:00 PM – 6:45 PM</strong></span>
-              <span>Taxi justo: <strong class="text-indigo-colonial">~$10.000 COP</strong></span>
-            </div>
-            <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-              <span><strong class="text-cayena">Parada clave:</strong> Fritos Parque Lácides ($4.000 – $8.000 COP)</span>
-              <a href="manga.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+          <div class="p-7 pt-0 mt-6">
+            <div class="pt-5 border-t border-piedra space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
+                <span>Franja ideal: <strong class="text-sepia">4:00 PM – 6:45 PM</strong></span>
+                <span>Taxi justo: <strong class="text-indigo-colonial">~$10.000 COP</strong></span>
+              </div>
+              <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
+                <span><strong class="text-cayena">Parada clave:</strong> Fritos Parque Lácides ($4.000 – $8.000 COP)</span>
+                <a href="manga.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+              </div>
             </div>
           </div>
         </article>
 
-        <article data-rhythm="casonas-arte" class="neighborhood-card editorial-card p-7 flex flex-col justify-between">
+        <article data-rhythm="casonas-arte" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Casonas &amp; Arte Vivo</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[12px] font-bold tabular-nums">✓ Seguro de mañana (8/10)</span>
+            <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
+              <img data-parallax-img="0.06" src="img-casa-sofia/413cfd3a-b31b-4f7a-9e43-ccd41d852e3f.webp" alt="Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio verde de Getsemaní" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Ruta vecinal verificada</span>
             </div>
-            <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Getsemaní Profundo · <span class="text-tierra font-normal">El Arte Vecinal</span></h3>
-            <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Antes de que llegue el ruido nocturno, Getsemaní pertenece a sus vecinos. Recorre callejones con murales comunitarios, partidas de dominó en la acera y pan de bono caliente salido del horno de barrio.</p>
+            <div class="p-7 pb-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Casonas &amp; Arte Vivo</span>
+              </div>
+              <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Getsemaní Profundo · <span class="text-tierra font-normal">El Arte Vecinal</span></h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Antes de que llegue el ruido nocturno, Getsemaní pertenece a sus vecinos. Recorre callejones con murales comunitarios, partidas de dominó en la acera y pan de bono caliente salido del horno de barrio.</p>
+            </div>
           </div>
-          <div class="mt-6 pt-5 border-t border-piedra space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
-              <span>Franja ideal: <strong class="text-sepia">8:00 AM – 11:00 AM</strong></span>
-              <span>Acceso: <strong class="text-indigo-colonial">A pie (5 min Torre del Reloj)</strong></span>
-            </div>
-            <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-              <span><strong class="text-cayena">Parada clave:</strong> Panadería de barrio y tinto ($3.500 – $7.000 COP)</span>
-              <a href="#mapa-seguro" onclick="selectMapPoint('getsemani')" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Ver ruta →</a>
+          <div class="p-7 pt-0 mt-6">
+            <div class="pt-5 border-t border-piedra space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
+                <span>Franja ideal: <strong class="text-sepia">8:00 AM – 11:00 AM</strong></span>
+                <span>Acceso: <strong class="text-indigo-colonial">A pie (5 min Torre del Reloj)</strong></span>
+              </div>
+              <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
+                <span><strong class="text-cayena">Parada clave:</strong> Panadería de barrio y tinto ($3.500 – $7.000 COP)</span>
+                <a href="getsemani.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+              </div>
             </div>
           </div>
         </article>
 
-        <article data-rhythm="brisa-calma" class="neighborhood-card editorial-card p-7 flex flex-col justify-between">
+        <article data-rhythm="brisa-calma" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[12px] font-bold tabular-nums">✓ Con anfitrión verificado</span>
+            <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
+              <img data-parallax-img="0.06" src="img-casa-sofia/9ffb9d1d-ddb9-4ee3-954d-76ea43b52930.webp" alt="Vista serena de la bahía y costa de Cartagena de Indias al amanecer" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Con anfitrión verificado</span>
             </div>
-            <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">La Boquilla · <span class="text-tierra font-normal">Herencia Afrocaribeña</span></h3>
-            <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Deslízate en silencio por túneles naturales de manglar en canoa de madera sin motor junto a pescadores nativos, y comparte un pescado frito con arroz con coco en un patio familiar frente al mar.</p>
+            <div class="p-7 pb-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
+              </div>
+              <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">La Boquilla · <span class="text-tierra font-normal">Herencia Afrocaribeña</span></h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-tierra">Deslízate en silencio por túneles naturales de manglar en canoa de madera sin motor junto a pescadores nativos, y comparte un pescado frito con arroz con coco en un patio familiar frente al mar.</p>
+            </div>
           </div>
-          <div class="mt-6 pt-5 border-t border-piedra space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
-              <span>Franja ideal: <strong class="text-sepia">7:00 AM – 12:00 PM</strong></span>
-              <span>Taxi justo: <strong class="text-indigo-colonial">~$22.000 COP</strong></span>
-            </div>
-            <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-              <span><strong class="text-cayena">Regla clave:</strong> Reservar únicamente con cooperativa local verificada</span>
-              <a href="#mapa-seguro" onclick="selectMapPoint('boquilla')" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Ver ruta →</a>
+          <div class="p-7 pt-0 mt-6">
+            <div class="pt-5 border-t border-piedra space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
+                <span>Franja ideal: <strong class="text-sepia">7:00 AM – 12:00 PM</strong></span>
+                <span>Taxi justo: <strong class="text-indigo-colonial">~$22.000 COP</strong></span>
+              </div>
+              <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
+                <span><strong class="text-cayena">Regla clave:</strong> Reservar únicamente con cooperativa local verificada</span>
+                <a href="boquilla.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+              </div>
             </div>
           </div>
         </article>
 
-        <article data-rhythm="fritos-cafe" class="neighborhood-card editorial-card p-7 flex flex-col justify-between">
+        <article data-rhythm="fritos-cafe" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Fritos &amp; Café de Esquina</span>
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-manglar-bg text-manglar text-[12px] font-bold tabular-nums">✓ Seguridad Alta (8.5/10)</span>
+            <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
+              <img data-parallax-img="0.06" src="img-casa-sofia/Manga/3a403899-06ad-4ad7-b75d-10ebcffa7ee3.webp" alt="Puesto tradicional de fritos y jugos naturales bajo árboles de almendro al caer la tarde" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Ruta vecinal verificada</span>
             </div>
-            <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Pie de la Popa · <span class="text-tierra font-normal">La Tradición Oculta</span></h3>
-            <p class="mt-3 text-[15px] leading-[1.6] text-tierra">El barrio tradicional al pie del cerro donde almuerza la Cartagena trabajadora. Sombra de árboles antiguos, arquitectura histórica y el mejor «corrientazo» casero lejos de las cartas infladas para turistas.</p>
+            <div class="p-7 pb-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-md bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em]">Fritos &amp; Café de Esquina</span>
+              </div>
+              <h3 class="text-[24px] leading-[1.25] font-medium text-sepia">Pie de la Popa · <span class="text-tierra font-normal">La Tradición Oculta</span></h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-tierra">El barrio tradicional al pie del cerro donde almuerza la Cartagena trabajadora. Sombra de árboles antiguos, arquitectura histórica y el mejor «corrientazo» casero lejos de las cartas infladas para turistas.</p>
+            </div>
           </div>
-          <div class="mt-6 pt-5 border-t border-piedra space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
-              <span>Franja ideal: <strong class="text-sepia">12:00 PM – 3:00 PM</strong></span>
-              <span>Taxi justo: <strong class="text-indigo-colonial">~$12.000 COP</strong></span>
-            </div>
-            <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-              <span><strong class="text-cayena">Parada clave:</strong> Corrientazo casero bajo almendros ($14.000 – $18.000 COP)</span>
-              <a href="#mapa-seguro" onclick="selectMapPoint('popa')" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Ver ruta →</a>
+          <div class="p-7 pt-0 mt-6">
+            <div class="pt-5 border-t border-piedra space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-tierra tabular-nums">
+                <span>Franja ideal: <strong class="text-sepia">12:00 PM – 3:00 PM</strong></span>
+                <span>Taxi justo: <strong class="text-indigo-colonial">~$12.000 COP</strong></span>
+              </div>
+              <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
+                <span><strong class="text-cayena">Parada clave:</strong> Corrientazo casero bajo almendros ($14.000 – $18.000 COP)</span>
+                <a href="pie-de-la-popa.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+              </div>
             </div>
           </div>
         </article>
       </div>
 
       <!-- RUTA HACK -->
-      <div id="ruta-amanecer-banner" data-rhythm="amanecer-sin-gente" class="mt-8 bg-tiza border border-piedra rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
-            <span class="px-3 py-1 rounded-full bg-cayena text-white text-[11px] font-bold uppercase tracking-[0.05em]">Ruta Hack · 6:30 AM</span>
-            <span class="text-[13px] font-semibold text-tierra">Centro Histórico &amp; Barrio San Diego sin multitudes</span>
-          </div>
-          <h3 class="text-[22px] sm:text-[24px] font-medium text-sepia">El Centro en Silencio: cómo vivir la ciudad amurallada antes de que despierte el turismo masivo</h3>
-          <p class="mt-2 text-[15px] leading-[1.55] text-tierra">Entra por la Puerta del Reloj a las <strong class="text-sepia tabular-nums">6:30 AM</strong>. Escucha tus propios pasos en la Calle de la Inquisición vacía, observa a las palenqueras acomodar sus frutas con calma y desayuna en panadería tradicional antes de las <span class="tabular-nums">8:30 AM</span>.</p>
+      <div id="ruta-amanecer-banner" data-rhythm="amanecer-sin-gente" class="mt-8 bg-tiza border border-piedra rounded-xl overflow-hidden flex flex-col lg:flex-row lg:items-stretch justify-between">
+        <div class="editorial-photo-wrap lg:w-72 h-52 lg:h-auto shrink-0 border-b lg:border-b-0 lg:border-r border-piedra">
+          <img data-parallax-img="0.07" src="img-casa-sofia/faa61617-51ed-4b79-acef-6ea828d3be22.webp" alt="Palenquera acomodando frutas en calle colonial vacía de Cartagena de Indias al amanecer" class="parallax-photo w-full h-full object-cover" loading="lazy" />
         </div>
-        <a href="#descargar-mapa" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-lg border-2 border-indigo-colonial text-indigo-colonial hover:bg-indigo-colonial hover:text-white text-[14px] font-semibold transition-colors duration-300">Incluido en el Mapa PDF →</a>
+        <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 flex-1">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+              <span class="px-3 py-1 rounded-full bg-cayena text-white text-[11px] font-bold uppercase tracking-[0.05em]">Ruta Hack · 6:30 AM</span>
+              <span class="text-[13px] font-semibold text-tierra">Centro Histórico &amp; Barrio San Diego sin multitudes</span>
+            </div>
+            <h3 class="text-[22px] sm:text-[24px] font-medium text-sepia">El Centro en Silencio: cómo vivir la ciudad amurallada antes de que despierte el turismo masivo</h3>
+            <p class="mt-2 text-[15px] leading-[1.55] text-tierra">Entra por la Puerta del Reloj a las <strong class="text-sepia tabular-nums">6:30 AM</strong>. Escucha tus propios pasos en la Calle de la Inquisición vacía, observa a las palenqueras acomodar sus frutas con calma y desayuna en panadería tradicional antes de las <span class="tabular-nums">8:30 AM</span>.</p>
+          </div>
+          <a href="#descargar-mapa" class="shrink-0 inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-lg border-2 border-indigo-colonial text-indigo-colonial hover:bg-indigo-colonial hover:text-white text-[14px] font-semibold transition-colors duration-300">Incluido en el Mapa PDF →</a>
+        </div>
       </div>
     </section>
 
     <!-- MAPA SEGURO + CALCULADORA COP -->
     <section id="mapa-seguro" class="w-full bg-tiza border-y border-piedra py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-2xl mb-12">
           <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">Coordenadas Verificadas · Cartagena de Indias</span>
           <h2 class="mt-2 text-[28px] sm:text-[36px] leading-[1.2] font-semibold text-sepia">Mapa Seguro Interactivo de la Bahía</h2>
@@ -347,55 +395,28 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-8 bg-pergamino border border-piedra rounded-xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
-            <div class="flex items-center justify-between text-[12px] font-semibold text-tierra mb-3">
-              <span>Bahía de Cartagena &amp; Zona Norte</span>
-              <span class="inline-flex items-center gap-1.5 text-cayena"><span class="w-2.5 h-2.5 rounded-full bg-cayena inline-block"></span> Haz clic en un barrio</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold text-tierra mb-3">
+              <span>Bahía de Cartagena &amp; Zona Norte · Mapa real interactivo</span>
+              <span class="inline-flex items-center gap-1.5 text-cayena"><span class="w-2.5 h-2.5 rounded-full bg-cayena inline-block"></span> Haz clic en un pin o barrio</span>
             </div>
-            <svg viewBox="0 0 760 400" class="w-full h-auto rounded-lg bg-[#EAE2D0]" role="img" aria-label="Mapa vectorial interactivo de barrios seguros en Cartagena de Indias">
-              <path d="M0 0 H430 C410 90 360 150 340 220 C320 290 370 340 350 400 H0 Z" fill="#D5E2EC"/>
-              <path d="M350 230 C410 215 470 235 495 280 C515 320 465 375 400 370 C350 365 330 275 350 230 Z" fill="#D5E2EC"/>
-              <text x="90" y="130" fill="#234B7A" opacity="0.55" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="2">MAR CARIBE</text>
-              <text x="150" y="310" fill="#234B7A" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">BAHÍA DE CARTAGENA</text>
-              <text x="365" y="165" fill="#615850" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Centro Amurallado (6:30 AM)</text>
-              <path d="M385 180 L435 205 L445 265" stroke="#FBF8F3" stroke-width="5" stroke-linecap="round"/>
-              <path d="M435 205 L535 195" stroke="#FBF8F3" stroke-width="5" stroke-linecap="round"/>
-              <path d="M420 150 C490 110 560 75 620 45" stroke="#FBF8F3" stroke-width="5" stroke-linecap="round"/>
-              <g class="map-pin" tabindex="0" role="button" aria-label="Seleccionar Barrio Manga" onclick="selectMapPoint('manga')" onkeydown="if(event.key==='Enter') selectMapPoint('manga')">
-                <circle cx="445" cy="272" r="22" fill="#C94A38" fill-opacity="0.18"/>
-                <circle cx="445" cy="272" r="11" fill="#C94A38" stroke="#FBF8F3" stroke-width="2.5"/>
-                <rect x="385" y="290" width="120" height="24" rx="6" fill="#2B2623"/>
-                <text x="445" y="306" text-anchor="middle" fill="#FBF8F3" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">★ Barrio Manga</text>
-              </g>
-              <g class="map-pin" tabindex="0" role="button" aria-label="Seleccionar Getsemaní Profundo" onclick="selectMapPoint('getsemani')" onkeydown="if(event.key==='Enter') selectMapPoint('getsemani')">
-                <circle cx="425" cy="202" r="18" fill="#C94A38" fill-opacity="0.15"/>
-                <circle cx="425" cy="202" r="10" fill="#C94A38" stroke="#FBF8F3" stroke-width="2.5"/>
-                <rect x="305" y="190" width="106" height="22" rx="6" fill="#FBF8F3" stroke="#E7DEC8"/>
-                <text x="358" y="205" text-anchor="middle" fill="#2B2623" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Getsemaní (AM)</text>
-              </g>
-              <g class="map-pin" tabindex="0" role="button" aria-label="Seleccionar Pie de la Popa" onclick="selectMapPoint('popa')" onkeydown="if(event.key==='Enter') selectMapPoint('popa')">
-                <circle cx="545" cy="195" r="18" fill="#C94A38" fill-opacity="0.15"/>
-                <circle cx="545" cy="195" r="10" fill="#C94A38" stroke="#FBF8F3" stroke-width="2.5"/>
-                <rect x="562" y="184" width="110" height="22" rx="6" fill="#FBF8F3" stroke="#E7DEC8"/>
-                <text x="617" y="199" text-anchor="middle" fill="#2B2623" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Pie de la Popa</text>
-              </g>
-              <g class="map-pin" tabindex="0" role="button" aria-label="Seleccionar La Boquilla" onclick="selectMapPoint('boquilla')" onkeydown="if(event.key==='Enter') selectMapPoint('boquilla')">
-                <circle cx="615" cy="52" r="18" fill="#C94A38" fill-opacity="0.15"/>
-                <circle cx="615" cy="52" r="10" fill="#C94A38" stroke="#FBF8F3" stroke-width="2.5"/>
-                <rect x="505" y="40" width="96" height="22" rx="6" fill="#FBF8F3" stroke="#E7DEC8"/>
-                <text x="553" y="55" text-anchor="middle" fill="#2B2623" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">La Boquilla</text>
-              </g>
-            </svg>
+            <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Seleccionar barrio en el mapa">
+              <button type="button" data-map-btn="manga" onclick="selectMapPoint('manga')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-indigo-colonial text-white border border-indigo-colonial transition-colors">★ Barrio Manga</button>
+              <button type="button" data-map-btn="getsemani" onclick="selectMapPoint('getsemani')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">Getsemaní (AM)</button>
+              <button type="button" data-map-btn="popa" onclick="selectMapPoint('popa')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">Pie de la Popa</button>
+              <button type="button" data-map-btn="boquilla" onclick="selectMapPoint('boquilla')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">La Boquilla</button>
+            </div>
+            <div id="safe-bay-map" class="cs-leaflet-map" role="region" aria-label="Mapa interactivo real de barrios seguros en Cartagena de Indias"></div>
             <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-tierra">
-              <span>* Todos los tiempos de taxi están calculados desde la Torre del Reloj (Centro).</span>
-              <span class="font-semibold text-manglar">✓ Rutas verificadas 2026</span>
+              <span>* Ruta y tiempos de taxi desde la Torre del Reloj (Centro 6:30 AM).</span>
+              <span class="font-semibold text-manglar">✓ Coordenadas verificadas 2026</span>
             </div>
           </div>
 
-          <aside class="lg:col-span-4 bg-pergamino border border-piedra rounded-xl p-6 sm:p-7 flex flex-col justify-between" aria-live="polite">
+          <aside id="map-detail-card" class="scene-fade lg:col-span-4 bg-pergamino border border-piedra rounded-xl p-6 sm:p-7 flex flex-col justify-between" aria-live="polite">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span id="map-detail-badge" class="px-3 py-1 rounded-full bg-mango text-sepia text-[11px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
-                <span id="map-detail-safety" class="text-[12px] font-bold text-manglar tabular-nums">✓ Seguridad 9/10</span>
+                <span id="map-detail-safety" class="text-[12px] font-bold text-manglar">✓ Ruta vecinal verificada</span>
               </div>
               <h3 id="map-detail-title" class="mt-4 text-[24px] leading-[1.25] font-medium text-sepia">Barrio Manga · Av. Miramar</h3>
               <p id="map-detail-desc" class="mt-3 text-[15px] leading-[1.58] text-tierra">Camina por el sendero peatonal arbolado frente a la bahía a las 5:15 PM, admira la arquitectura mudéjar de Casa Román y disfruta el atardecer sin vendedores ambulantes.</p>
@@ -426,40 +447,55 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label for="calc-barrio" class="block text-[12px] font-bold uppercase tracking-[0.04em] text-tierra mb-1.5">1. Barrio a visitar</label>
-                  <select id="calc-barrio" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-tiza border border-piedra text-[14px] font-semibold text-sepia">
-                    <option value="manga">Barrio Manga (Tarde)</option>
-                    <option value="getsemani">Getsemaní Profundo (AM)</option>
-                    <option value="boquilla">La Boquilla (Manglar)</option>
-                    <option value="popa">Pie de la Popa (Almuerzo)</option>
-                  </select>
+                  <div class="relative">
+                    <select id="calc-barrio" class="appearance-none w-full min-h-[44px] pl-3.5 pr-9 py-2.5 rounded-lg bg-tiza border border-piedra text-[13.5px] font-semibold text-sepia focus:outline-none focus:border-indigo-colonial">
+                      <option value="manga">Barrio Manga (Tarde)</option>
+                      <option value="getsemani">Getsemaní (AM)</option>
+                      <option value="boquilla">La Boquilla (Manglar)</option>
+                      <option value="popa">Pie de la Popa (Almuerzo)</option>
+                    </select>
+                    <svg class="pointer-events-none w-4 h-4 text-tierra absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
                 </div>
                 <div>
                   <label for="calc-personas" class="block text-[12px] font-bold uppercase tracking-[0.04em] text-tierra mb-1.5">2. Viajeros (Máx. 4)</label>
-                  <select id="calc-personas" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-tiza border border-piedra text-[14px] font-semibold text-sepia tabular-nums">
-                    <option value="1">1 viajero</option>
-                    <option value="2" selected>2 viajeros (pareja)</option>
-                    <option value="3">3 viajeros</option>
-                    <option value="4">4 viajeros (cupo máximo)</option>
-                  </select>
+                  <div class="relative">
+                    <select id="calc-personas" class="appearance-none w-full min-h-[44px] pl-3.5 pr-9 py-2.5 rounded-lg bg-tiza border border-piedra text-[13.5px] font-semibold text-sepia tabular-nums focus:outline-none focus:border-indigo-colonial">
+                      <option value="1">1 viajero</option>
+                      <option value="2" selected>2 viajeros (pareja)</option>
+                      <option value="3">3 viajeros</option>
+                      <option value="4">4 viajeros (cupo máx.)</option>
+                    </select>
+                    <svg class="pointer-events-none w-4 h-4 text-tierra absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
                 </div>
                 <div>
                   <label for="calc-modalidad" class="block text-[12px] font-bold uppercase tracking-[0.04em] text-tierra mb-1.5">3. Modalidad</label>
-                  <select id="calc-modalidad" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-tiza border border-piedra text-[14px] font-semibold text-sepia">
-                    <option value="libre" selected>Por cuenta propia (Mapa)</option>
-                    <option value="anfitrion">Con anfitrión local Casa Sofía</option>
-                  </select>
+                  <div class="relative">
+                    <select id="calc-modalidad" class="appearance-none w-full min-h-[44px] pl-3.5 pr-9 py-2.5 rounded-lg bg-tiza border border-piedra text-[13.5px] font-semibold text-sepia focus:outline-none focus:border-indigo-colonial">
+                      <option value="libre" selected>Cuenta propia (Mapa)</option>
+                      <option value="anfitrion">Anfitrión Casa Sofía</option>
+                    </select>
+                    <svg class="pointer-events-none w-4 h-4 text-tierra absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
                 </div>
               </div>
             </div>
             <div class="lg:col-span-5 bg-tiza border border-piedra rounded-xl p-6 space-y-3 tabular-nums">
-              <div class="flex items-center justify-between text-[13px] text-tierra"><span>Taxi ida y vuelta (compartido):</span><strong id="calc-taxi-total" class="text-sepia">$20.000 COP</strong></div>
-              <div class="flex items-center justify-between text-[13px] text-tierra"><span>Gastronomía local de barrio:</span><strong id="calc-food-total" class="text-sepia">$16.000 COP</strong></div>
-              <div class="flex items-center justify-between text-[13px] text-tierra"><span>Aporte anfitrión / experiencia:</span><strong id="calc-guide-total" class="text-manglar">$0 COP (Guía libre)</strong></div>
-              <div class="pt-3 border-t border-piedra flex items-baseline justify-between">
-                <span class="text-[14px] font-bold text-sepia">Presupuesto justo total:</span>
-                <span id="calc-grand-total" class="font-serif text-[26px] font-semibold text-indigo-colonial">$36.000 COP</span>
+              <div class="flex items-center justify-between gap-2 text-[13px] text-tierra"><span>Taxi ida y vuelta (compartido):</span><strong id="calc-taxi-total" class="text-sepia text-right">$20.000 COP</strong></div>
+              <div class="flex items-center justify-between gap-2 text-[13px] text-tierra"><span>Gastronomía local de barrio:</span><strong id="calc-food-total" class="text-sepia text-right">$16.000 COP</strong></div>
+              <div class="flex items-center justify-between gap-2 text-[13px] text-tierra"><span>Aporte anfitrión / experiencia:</span><strong id="calc-guide-total" class="text-manglar text-right">$0 COP (Guía libre)</strong></div>
+              <div class="pt-3 border-t border-piedra space-y-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-[14px] font-bold text-sepia">Presupuesto justo total:</span>
+                  <span id="calc-grand-total" class="font-serif text-[26px] font-semibold text-indigo-colonial">$36.000 COP</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[12.5px] text-tierra">
+                  <span id="calc-fx-approx" class="font-semibold text-sepia/80">≈ $8.67 USD · €8.00 EUR</span>
+                  <span>Referencia aprox. · Paga siempre en COP</span>
+                </div>
               </div>
-              <p id="calc-saving-note" class="text-[12px] text-manglar font-semibold">✓ Ahorro estimado frente a tour comercial tradicional: ~$144.000 COP</p>
+              <p id="calc-saving-note" class="text-[12px] leading-[1.45] text-manglar font-semibold">✓ Ahorro estimado frente a tour comercial tradicional: ~$154.000 COP (≈ $37.11 USD · €34.22 EUR)</p>
             </div>
           </div>
         </div>
@@ -467,7 +503,7 @@
     </section>
 
     <!-- CRÓNICAS -->
-    <section id="cronicas" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
+    <section id="cronicas" class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28">
       <div class="max-w-2xl mb-12">
         <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-indigo-colonial">Bitácora Viva · Voces del Barrio</span>
         <h2 class="mt-2 text-[28px] sm:text-[36px] leading-[1.2] font-semibold text-sepia">Memoria oral y experiencias sin prisa</h2>
@@ -516,7 +552,7 @@
 
     <!-- MANIFIESTO & LEAD MAGNET -->
     <section id="descargar-mapa" class="w-full bg-indigo-colonial text-white py-20 lg:py-24 px-5 sm:px-8 lg:px-12">
-      <div class="max-w-4xl mx-auto">
+      <div class="section-reveal max-w-4xl mx-auto">
         <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.05em]">Sello Caleta Sofía · Cartagena de Indias, Colombia</span>
         <h2 class="mt-5 text-[30px] sm:text-[40px] leading-[1.18] font-semibold text-white">Viajar despacio, pagar lo justo y respetar al vecino colombiano.</h2>
         <p class="mt-4 text-[17px] sm:text-[18px] leading-[1.6] text-white/90 max-w-[62ch]">Descarga gratis la guía de bolsillo offline de Casa Sofía: 12 paradas verificadas por vecinos, tabla oficial de tarifas justas de taxi en pesos colombianos (<span class="tabular-nums font-semibold">COP</span>), horarios sin multitudes y glosario costeño.</p>
@@ -531,6 +567,9 @@
             <input id="privacy-consent" type="checkbox" required class="mt-1 w-4 h-4 rounded border-piedra text-cayena focus:ring-mango" />
             <label for="privacy-consent" class="text-[13px] leading-[1.45] text-white/90">Acepto recibir el Mapa PDF Offline y notas culturales de Casa Sofía conforme a la <a href="privacidad.html" class="underline font-semibold text-mango hover:text-white">Política de Privacidad y Tratamiento de Datos (Ley 1581 / RGPD)</a>. Cero spam.</label>
           </div>
+          <p class="text-[11.5px] leading-[1.5] text-white/75 border-t border-white/15 pt-3">
+            <strong>Información básica (Ley 1581 / RGPD):</strong> Responsable: Casa Sofía (Cartagena de Indias, Colombia). Finalidad: envío del Mapa PDF Offline y notas culturales. Legitimación: tu consentimiento. Destinatarios: Supabase (infraestructura de base de datos). Derechos: acceso, rectificación y supresión en <a href="mailto:hola@casasofiacartagena.com" class="underline text-white/90 hover:text-white">hola@casasofiacartagena.com</a> · <a href="privacidad.html" class="underline text-mango hover:text-white">Más información</a>.
+          </p>
         </form>
         <div id="form-feedback-success" class="hidden mt-5 p-4 rounded-lg bg-manglar-bg text-manglar text-[14px] font-semibold" role="status">✓ ¡Listo! Hemos enviado el Mapa PDF Offline de la Cartagena Tranquila a tu correo. Revisa tu bandeja de entrada.</div>
         <div id="form-feedback-error" class="hidden mt-5 p-4 rounded-lg bg-alerta-bg text-alerta text-[14px] font-semibold" role="alert">Por favor ingresa un correo electrónico válido y marca la casilla de autorización para enviarte el mapa.</div>
@@ -538,7 +577,7 @@
     </section>
 
     <!-- FAQs -->
-    <section id="preguntas" class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-24">
+    <section id="preguntas" class="section-reveal max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-24">
       <div class="text-center mb-12">
         <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">Transparencia y Seguridad</span>
         <h2 class="mt-2 text-[28px] sm:text-[36px] font-semibold text-sepia">Preguntas Frecuentes</h2>
@@ -568,7 +607,7 @@
       </div>
     </section>
 
-    <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-title">
+    <section id="newsletter" class="section-reveal newsletter-section" aria-labelledby="newsletter-title">
       <div class="newsletter-card">
         <span class="newsletter-eyebrow">Bitácora de Cartagena de Indias</span>
         <h2 id="newsletter-title" class="newsletter-title">Recibe crónicas y rutas tranquilas de Cartagena cada semana</h2>
@@ -591,6 +630,9 @@
             <input id="sub-privacy" name="privacy" type="checkbox" required class="newsletter-checkbox" />
             <span>Acepto recibir la bitácora semanal de Casa Sofía y he leído la <a href="privacidad.html">Política de Privacidad</a>.</span>
           </label>
+          <p class="legal-first-layer">
+            <strong>Información básica (Ley 1581 / RGPD):</strong> Responsable: Casa Sofía (Cartagena de Indias, Colombia). Finalidad: envío de la bitácora semanal. Legitimación: tu consentimiento. Destinatarios: Supabase (base de datos). Derechos: acceso, rectificación y supresión en <a href="mailto:hola@casasofiacartagena.com">hola@casasofiacartagena.com</a> · <a href="privacidad.html">Ver Política de Privacidad</a>.
+          </p>
         </form>
 
         <div id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></div>
@@ -601,13 +643,19 @@
   <footer class="w-full bg-sepia text-pergamino border-t border-sepia">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
       <p>Casa Sofía · Cartagena de Barrio, Colombia — Hospitalidad local y comercio justo © 2026.</p>
-      <div class="flex items-center gap-6">
-        <a href="manga.html" class="hover:text-white transition-colors">Ficha Manga</a>
-        <a href="privacidad.html" class="hover:text-white transition-colors">Privacidad y Cookies (Ley 1581 / RGPD)</a>
-      </div>
+      <nav aria-label="Enlaces legales y navegación" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <a href="manga.html" class="hover:text-white transition-colors">Manga</a>
+        <a href="getsemani.html" class="hover:text-white transition-colors">Getsemaní</a>
+        <a href="boquilla.html" class="hover:text-white transition-colors">La Boquilla</a>
+        <a href="pie-de-la-popa.html" class="hover:text-white transition-colors">Pie de la Popa</a>
+        <a href="aviso-legal.html" class="hover:text-white transition-colors">Aviso Legal</a>
+        <a href="privacidad.html" class="hover:text-white transition-colors">Política de Privacidad</a>
+        <a href="politica-cookies.html" class="hover:text-white transition-colors">Política de Cookies</a>
+      </nav>
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
@@ -631,21 +679,47 @@
       });
     }
 
+    const barriosBtn = document.getElementById('barrios-dropdown-btn');
+    const barriosMenu = document.getElementById('barrios-dropdown-menu');
+    const barriosChevron = document.getElementById('barrios-dropdown-chevron');
+    if (barriosBtn && barriosMenu) {
+      function setBarriosMenu(open) {
+        barriosMenu.classList.toggle('hidden', !open);
+        barriosBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (barriosChevron) barriosChevron.classList.toggle('rotate-180', open);
+      }
+      barriosBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setBarriosMenu(barriosMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.barrios-menu-item').forEach(item => {
+        item.addEventListener('click', () => setBarriosMenu(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('barrios-dropdown-wrap')?.contains(e.target)) setBarriosMenu(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setBarriosMenu(false);
+      });
+    }
+
     const featuredByRhythm = {
-      'todos': { window: 'Recomendado · 4:00 PM – 6:45 PM', zone: 'Isla Interior · Cartagena', spot: 'Avenida Miramar · Manga', title: 'Barrio Manga: El Refugio Republicano', desc: 'Una isla conectada por puentes donde el afán no existe. Camina bajo almendros centenarios frente a la bahía y cierra la tarde con arepa de huevo recién frita en el Parque Lácides Segovia.', safety: '✓ Tranquilidad 9/10', taxi: 'Taxi justo: ~$10.000 COP' },
-      'brisa-calma': { window: 'Brisa & Calma · 7:00 AM – 12:00 PM', zone: 'Costa Norte · Cartagena', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP' },
-      'fritos-cafe': { window: 'Mesa Local · 12:00 PM – 3:00 PM', zone: 'Pie del Cerro · Cartagena', spot: 'Ermita y Almendros · Pie de la Popa', title: 'Pie de la Popa: El Corrientazo Cartagenero', desc: 'Almuerza bajo la sombra de almendros centenarios en fondas tradicionales donde come la Cartagena trabajadora, lejos de cartas infladas.', safety: '✓ Tranquilidad 8.5/10', taxi: 'Taxi justo: ~$12.000 COP' },
-      'casonas-arte': { window: 'Mañana Vecinal · 8:00 AM – 11:00 AM', zone: 'Arrabal Histórico · Cartagena', spot: 'Callejón Ancho · Getsemaní Profundo', title: 'Getsemaní Profundo: Murales y Dominó', desc: 'Recorre Getsemaní antes del ruido nocturno: talleres de artistas residentes, pan de bono recién horneado y tertulia vecinal en los portales.', safety: '✓ Seguro de mañana (8/10)', taxi: 'Acceso a pie desde Torre del Reloj' },
-      'amanecer-sin-gente': { window: 'Ruta Hack · 6:30 AM – 8:30 AM', zone: 'Ciudad Amurallada · Cartagena', spot: 'Puerta del Reloj & San Diego', title: 'El Centro en Silencio al Amanecer', desc: 'Camina la Calle de la Inquisición vacía a las 6:30 AM, observa a las palenqueras acomodar sus frutas con calma y toma tinto recién colado antes de que lleguen las multitudes.', safety: '✓ Calma absoluta al alba', taxi: 'Entrada directa a pie' }
+      'todos': { window: 'Recomendado · 4:00 PM – 6:45 PM', zone: 'Isla Interior · Cartagena', spot: 'Avenida Miramar · Manga', title: 'Barrio Manga: El Refugio Republicano', desc: 'Una isla conectada por puentes donde el afán no existe. Camina bajo almendros centenarios frente a la bahía y cierra la tarde con arepa de huevo recién frita en el Parque Lácides Segovia.', safety: '✓ Ruta vecinal verificada', taxi: 'Taxi justo: ~$10.000 COP', image: 'img-casa-sofia/Manga/353a508b-8efe-445f-93be-e04ce9d788fc.webp', alt: 'Paseo peatonal arbolado frente a la bahía tranquila de Manga, Cartagena de Indias, al atardecer', url: 'manga.html', cta: 'Abrir guía completa de Manga' },
+      'brisa-calma': { window: 'Brisa & Calma · 7:00 AM – 12:00 PM', zone: 'Costa Norte · Cartagena', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP', image: 'img-casa-sofia/9ffb9d1d-ddb9-4ee3-954d-76ea43b52930.webp', alt: 'Vista serena de la bahía y costa de Cartagena de Indias al amanecer', url: 'boquilla.html', cta: 'Abrir guía de La Boquilla' },
+      'fritos-cafe': { window: 'Mesa Local · 12:00 PM – 3:00 PM', zone: 'Pie del Cerro · Cartagena', spot: 'Ermita y Almendros · Pie de la Popa', title: 'Pie de la Popa: El Corrientazo Cartagenero', desc: 'Almuerza bajo la sombra de almendros centenarios en fondas tradicionales donde come la Cartagena trabajadora, lejos de cartas infladas.', safety: '✓ Ruta vecinal verificada', taxi: 'Taxi justo: ~$12.000 COP', image: 'img-casa-sofia/Manga/3a403899-06ad-4ad7-b75d-10ebcffa7ee3.webp', alt: 'Puesto tradicional de fritos y jugos naturales bajo árboles de almendro', url: 'pie-de-la-popa.html', cta: 'Abrir guía de Pie de la Popa' },
+      'casonas-arte': { window: 'Mañana Vecinal · 8:00 AM – 11:00 AM', zone: 'Arrabal Histórico · Cartagena', spot: 'Callejón Ancho · Getsemaní Profundo', title: 'Getsemaní Profundo: Murales y Dominó', desc: 'Recorre Getsemaní antes del ruido nocturno: talleres de artistas residentes, pan de bono recién horneado y tertulia vecinal en los portales.', safety: '✓ Ruta vecinal verificada', taxi: 'Acceso a pie desde Torre del Reloj', image: 'img-casa-sofia/413cfd3a-b31b-4f7a-9e43-ccd41d852e3f.webp', alt: 'Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio colonial verde', url: 'getsemani.html', cta: 'Abrir guía de Getsemaní' },
+      'amanecer-sin-gente': { window: 'Ruta Hack · 6:30 AM – 8:30 AM', zone: 'Ciudad Amurallada · Cartagena', spot: 'Puerta del Reloj & San Diego', title: 'El Centro en Silencio al Amanecer', desc: 'Camina la Calle de la Inquisición vacía a las 6:30 AM, observa a las palenqueras acomodar sus frutas con calma y toma tinto recién colado antes de que lleguen las multitudes.', safety: '✓ Calma absoluta al alba', taxi: 'Entrada directa a pie', image: 'img-casa-sofia/faa61617-51ed-4b79-acef-6ea828d3be22.webp', alt: 'Palenquera acomodando frutas en calle colonial vacía de Cartagena de Indias al amanecer', url: '#ruta-amanecer-banner', cta: 'Ver Ruta Hack 6:30 AM' }
     };
 
     const pills = document.querySelectorAll('.rhythm-pill');
     const cards = document.querySelectorAll('.neighborhood-card');
     const statusLabel = document.getElementById('filter-status-label');
+    const heroCard = document.getElementById('hero-featured-card');
     pills.forEach(pill => {
       pill.addEventListener('click', () => {
         const filter = pill.dataset.filter;
-        pills.forEach(p => { p.classList.remove('bg-indigo-colonial', 'text-white', 'border-indigo-colonial'); p.classList.add('bg-tiza', 'text-sepia', 'border-piedra'); });
+        pills.forEach(p => { p.setAttribute('aria-selected', 'false'); p.classList.remove('bg-indigo-colonial', 'text-white', 'border-indigo-colonial'); p.classList.add('bg-tiza', 'text-sepia', 'border-piedra'); });
+        pill.setAttribute('aria-selected', 'true');
         pill.classList.remove('bg-tiza', 'text-sepia', 'border-piedra');
         pill.classList.add('bg-indigo-colonial', 'text-white', 'border-indigo-colonial');
         let visibleCount = 0;
@@ -655,33 +729,115 @@
         });
         statusLabel.textContent = filter === 'todos' ? 'Mostrando los 4 barrios piloto + ruta amanecer' : filter === 'amanecer-sin-gente' ? 'Destacada: Ruta Hack El Centro en Silencio (6:30 AM)' : `Mostrando ${visibleCount} ${visibleCount === 1 ? 'barrio' : 'barrios'} en este ritmo`;
         const feat = featuredByRhythm[filter] || featuredByRhythm['todos'];
-        document.getElementById('featured-window').textContent = feat.window;
-        document.getElementById('featured-zone').textContent = feat.zone;
-        document.getElementById('featured-spot').textContent = feat.spot;
-        document.getElementById('featured-title').textContent = feat.title;
-        document.getElementById('featured-desc').textContent = feat.desc;
-        document.getElementById('featured-safety').textContent = feat.safety;
-        document.getElementById('featured-taxi').textContent = feat.taxi;
+        if (heroCard) heroCard.classList.add('is-switching');
+        window.setTimeout(() => {
+          document.getElementById('featured-window').textContent = feat.window;
+          document.getElementById('featured-zone').textContent = feat.zone;
+          document.getElementById('featured-spot').textContent = feat.spot;
+          document.getElementById('featured-title').textContent = feat.title;
+          document.getElementById('featured-desc').textContent = feat.desc;
+          document.getElementById('featured-safety').textContent = feat.safety;
+          document.getElementById('featured-taxi').textContent = feat.taxi;
+          const featImg = document.getElementById('featured-image');
+          if (featImg && feat.image) { featImg.src = feat.image; featImg.alt = feat.alt; }
+          const featLink = document.getElementById('featured-guide-link');
+          const featLabel = document.getElementById('featured-guide-label');
+          if (featLink && feat.url) featLink.setAttribute('href', feat.url);
+          if (featLabel && feat.cta) featLabel.textContent = feat.cta;
+          if (heroCard) heroCard.classList.remove('is-switching');
+        }, 120);
       });
     });
 
+    const CARTAGENA_ORIGIN = { coords: [10.4236, -75.5493], label: 'Torre del Reloj · Centro (6:30 AM)' };
     const mapPoints = {
-      manga: { badge: 'Brisa & Calma', safety: '✓ Seguridad 9/10', title: 'Barrio Manga · Av. Miramar', desc: 'Camina por el sendero peatonal arbolado frente a la bahía a las 5:15 PM, admira la arquitectura mudéjar de Casa Román y disfruta el atardecer sin vendedores ambulantes.', hours: '4:00 PM – 6:45 PM', taxi: '~$10.000 COP', food: 'Arepa de huevo en Parque Lácides ($4.000 – $8.000 COP)' },
-      getsemani: { badge: 'Casonas & Arte Vivo', safety: '✓ Seguro de mañana', title: 'Getsemaní Profundo · Callejón Ancho', desc: 'Visita entre 8:00 AM y 11:00 AM para conversar con vecinos en sus terrazas, ver murales comunitarios y tomar tinto recién colado antes del ambiente nocturno.', hours: '8:00 AM – 11:00 AM', taxi: 'A pie (5 min Torre del Reloj)', food: 'Pan de bono y tinto de esquina ($3.500 – $7.000 COP)' },
-      popa: { badge: 'Fritos & Café de Esquina', safety: '✓ Seguridad 8.5/10', title: 'Pie de la Popa · Ermita y Almendros', desc: 'Recorre las quintas republicanas sombreadas al pie del cerro y almuerza en fondas locales frecuentadas por familias cartageneras.', hours: '12:00 PM – 3:00 PM', taxi: '~$12.000 COP', food: 'Corrientazo casero cartagenero ($14.000 – $18.000 COP)' },
-      boquilla: { badge: 'Herencia Afrocaribeña', safety: '✓ Con anfitrión verificado', title: 'La Boquilla · Ciénaga de Juan Polo', desc: 'Recorrido silencioso en canoa de madera sin motor por túneles de manglar guiado por cooperativas de pescadores nativos (requiere reserva previa).', hours: '7:00 AM – 12:00 PM', taxi: '~$22.000 COP', food: 'Pescado frito con arroz con coco ($25.000 – $35.000 COP)' }
+      manga: { coords: [10.4139, -75.5378], zoom: 14, shortLabel: '★ Barrio Manga', badge: 'Brisa & Calma', safety: '✓ Ruta vecinal verificada', title: 'Barrio Manga · Av. Miramar', desc: 'Camina por el sendero peatonal arbolado frente a la bahía a las 5:15 PM, admira la arquitectura mudéjar de Casa Román y disfruta el atardecer sin vendedores ambulantes.', hours: '4:00 PM – 6:45 PM', taxi: '~$10.000 COP', food: 'Arepa de huevo en Parque Lácides ($4.000 – $8.000 COP)' },
+      getsemani: { coords: [10.4213, -75.5453], zoom: 15, shortLabel: 'Getsemaní (AM)', badge: 'Casonas & Arte Vivo', safety: '✓ Seguro de mañana', title: 'Getsemaní Profundo · Callejón Ancho', desc: 'Visita entre 8:00 AM y 11:00 AM para conversar con vecinos en sus terrazas, ver murales comunitarios y tomar tinto recién colado antes del ambiente nocturno.', hours: '8:00 AM – 11:00 AM', taxi: 'A pie (5 min Torre del Reloj)', food: 'Pan de bono y tinto de esquina ($3.500 – $7.000 COP)' },
+      popa: { coords: [10.4206, -75.5269], zoom: 14, shortLabel: 'Pie de la Popa', badge: 'Fritos & Café de Esquina', safety: '✓ Ruta vecinal verificada', title: 'Pie de la Popa · Ermita y Almendros', desc: 'Recorre las quintas republicanas sombreadas al pie del cerro y almuerza en fondas locales frecuentadas por familias cartageneras.', hours: '12:00 PM – 3:00 PM', taxi: '~$12.000 COP', food: 'Corrientazo casero cartagenero ($14.000 – $18.000 COP)' },
+      boquilla: { coords: [10.4915, -75.4956], zoom: 13, shortLabel: 'La Boquilla', badge: 'Herencia Afrocaribeña', safety: '✓ Con anfitrión verificado', title: 'La Boquilla · Ciénaga de Juan Polo', desc: 'Recorrido silencioso en canoa de madera sin motor por túneles de manglar guiado por cooperativas de pescadores nativos (requiere reserva previa).', hours: '7:00 AM – 12:00 PM', taxi: '~$22.000 COP', food: 'Pescado frito con arroz con coco ($25.000 – $35.000 COP)' }
     };
+
+    let safeBayMap = null;
+    let activeRouteLine = null;
+    const mapMarkers = {};
+
+    function createPinIcon(label, isActive, alignLeft) {
+      return L.divIcon({
+        className: 'cs-map-marker',
+        html: `<div class="cs-pin-wrap ${isActive ? 'is-active' : ''} ${alignLeft ? 'is-left' : ''}"><span class="cs-pin-dot"></span><span class="cs-pin-label">${label}</span></div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+    }
+
+    function initSafeBayMap() {
+      const mapEl = document.getElementById('safe-bay-map');
+      if (!mapEl || typeof L === 'undefined') {
+        if (mapEl) mapEl.innerHTML = '<div class="h-full flex items-center justify-center p-6 text-center text-sm text-tierra">Mapa interactivo disponible al reconectar con la red. Usa los botones superiores para consultar horarios y tarifas COP.</div>';
+        return;
+      }
+      safeBayMap = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView([10.420, -75.537], 13);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 18
+      }).addTo(safeBayMap);
+
+      L.marker(CARTAGENA_ORIGIN.coords, {
+        icon: L.divIcon({
+          className: 'cs-map-marker',
+          html: '<div class="cs-origin-dot" title="Torre del Reloj · Centro (6:30 AM)"></div>',
+          iconSize: [14, 14],
+          iconAnchor: [7, 7]
+        })
+      }).bindTooltip(CARTAGENA_ORIGIN.label, { direction: 'top', offset: [0, -8] }).addTo(safeBayMap);
+
+      Object.entries(mapPoints).forEach(([key, pt]) => {
+        const marker = L.marker(pt.coords, { icon: createPinIcon(pt.shortLabel, key === 'manga', key === 'getsemani') }).addTo(safeBayMap);
+        marker.on('click', () => selectMapPoint(key));
+        mapMarkers[key] = marker;
+      });
+
+      activeRouteLine = L.polyline([CARTAGENA_ORIGIN.coords, mapPoints.manga.coords], {
+        color: '#234B7A',
+        weight: 3,
+        dashArray: '6, 8',
+        opacity: 0.85
+      }).addTo(safeBayMap);
+    }
+
     function selectMapPoint(key) {
       const data = mapPoints[key];
       if (!data) return;
-      document.getElementById('map-detail-badge').textContent = data.badge;
-      document.getElementById('map-detail-safety').textContent = data.safety;
-      document.getElementById('map-detail-title').textContent = data.title;
-      document.getElementById('map-detail-desc').textContent = data.desc;
-      document.getElementById('map-detail-hours').textContent = data.hours;
-      document.getElementById('map-detail-taxi').textContent = data.taxi;
-      document.getElementById('map-detail-food').textContent = data.food;
+      document.querySelectorAll('.map-barrio-btn').forEach(btn => {
+        const active = btn.dataset.mapBtn === key;
+        btn.classList.toggle('bg-indigo-colonial', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-indigo-colonial', active);
+        btn.classList.toggle('bg-tiza', !active);
+        btn.classList.toggle('text-sepia', !active);
+        btn.classList.toggle('border-piedra', !active);
+      });
+      if (safeBayMap && typeof L !== 'undefined') {
+        Object.entries(mapMarkers).forEach(([k, marker]) => {
+          marker.setIcon(createPinIcon(mapPoints[k].shortLabel, k === key, k === 'getsemani'));
+        });
+        if (activeRouteLine) activeRouteLine.setLatLngs([CARTAGENA_ORIGIN.coords, data.coords]);
+        safeBayMap.flyTo(data.coords, data.zoom || 14, { duration: 0.65 });
+      }
+      const detailCard = document.getElementById('map-detail-card');
+      if (detailCard) detailCard.classList.add('is-switching');
+      window.setTimeout(() => {
+        document.getElementById('map-detail-badge').textContent = data.badge;
+        document.getElementById('map-detail-safety').textContent = data.safety;
+        document.getElementById('map-detail-title').textContent = data.title;
+        document.getElementById('map-detail-desc').textContent = data.desc;
+        document.getElementById('map-detail-hours').textContent = data.hours;
+        document.getElementById('map-detail-taxi').textContent = data.taxi;
+        document.getElementById('map-detail-food').textContent = data.food;
+        if (detailCard) detailCard.classList.remove('is-switching');
+      }, 110);
     }
+    initSafeBayMap();
 
     const budgetRates = {
       manga: { taxiRoundTrip: 20000, foodPerPerson: 8000, hostPerPerson: 55000, commercialPerPerson: 95000 },
@@ -689,7 +845,64 @@
       boquilla: { taxiRoundTrip: 44000, foodPerPerson: 30000, hostPerPerson: 75000, commercialPerPerson: 165000 },
       popa: { taxiRoundTrip: 24000, foodPerPerson: 16000, hostPerPerson: 55000, commercialPerPerson: 95000 }
     };
+    const FX_CACHE_KEY = 'casa_sofia_fx_cop_v1';
+    const FX_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+    const FALLBACK_FX_RATES = { USD: 1 / 4150, EUR: 1 / 4500 };
+    let activeFxRates = { ...FALLBACK_FX_RATES };
+
+    function readCachedFxRates() {
+      try {
+        const raw = window.localStorage.getItem(FX_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed.timestamp !== 'number' || !parsed.rates) return null;
+        if (Date.now() - parsed.timestamp >= FX_CACHE_TTL_MS) return null;
+        const usd = Number(parsed.rates.USD), eur = Number(parsed.rates.EUR);
+        if (!(usd > 0) || !(eur > 0)) return null;
+        return { USD: usd, EUR: eur };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveCachedFxRates(rates) {
+      try {
+        window.localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ rates, timestamp: Date.now() }));
+      } catch (_) { /* Modo privado o almacenamiento bloqueado */ }
+    }
+
+    async function loadFxRatesOnce() {
+      const cached = readCachedFxRates();
+      if (cached) {
+        activeFxRates = cached;
+        updateFairBudget();
+        return;
+      }
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 4000) : null;
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/COP', controller ? { signal: controller.signal } : undefined);
+        if (!res.ok) return;
+        const data = await res.json();
+        const usd = Number(data?.rates?.USD), eur = Number(data?.rates?.EUR);
+        if (usd > 0 && eur > 0) {
+          activeFxRates = { USD: usd, EUR: eur };
+          saveCachedFxRates(activeFxRates);
+          updateFairBudget();
+        }
+      } catch (_) {
+        // Sin señal o API lenta: se mantiene FALLBACK_FX_RATES sin errores
+      } finally {
+        if (timeoutId) window.clearTimeout(timeoutId);
+      }
+    }
+
     function formatCOP(amount) { return '$' + amount.toLocaleString('es-CO') + ' COP'; }
+    function formatFxPair(amountCOP) {
+      const usd = (amountCOP * activeFxRates.USD).toFixed(2);
+      const eur = (amountCOP * activeFxRates.EUR).toFixed(2);
+      return `≈ $${usd} USD · €${eur} EUR`;
+    }
     function updateFairBudget() {
       const barrio = document.getElementById('calc-barrio').value;
       const personas = parseInt(document.getElementById('calc-personas').value, 10) || 2;
@@ -704,10 +917,13 @@
       document.getElementById('calc-food-total').textContent = formatCOP(foodTotal);
       document.getElementById('calc-guide-total').textContent = guideTotal === 0 ? '$0 COP (Guía libre)' : formatCOP(guideTotal);
       document.getElementById('calc-grand-total').textContent = formatCOP(grandTotal);
-      document.getElementById('calc-saving-note').textContent = `✓ Ahorro estimado frente a tour comercial tradicional: ~${formatCOP(saving)}`;
+      const fxApproxEl = document.getElementById('calc-fx-approx');
+      if (fxApproxEl) fxApproxEl.textContent = formatFxPair(grandTotal);
+      document.getElementById('calc-saving-note').textContent = `✓ Ahorro estimado frente a tour comercial tradicional: ~${formatCOP(saving)} (${formatFxPair(saving)})`;
     }
     ['calc-barrio', 'calc-personas', 'calc-modalidad'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', updateFairBudget); });
     updateFairBudget();
+    loadFxRatesOnce();
 
     let audioInterval = null, audioSeconds = 0;
     function toggleAudioDemo() {
