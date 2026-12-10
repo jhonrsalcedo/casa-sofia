@@ -1,5 +1,13 @@
 # Registro de Versiones (CHANGELOG) — Casa Sofía
 
+## [v1.7.0] — Descarga Libre del Mapa PDF y Bitácora Unificada en la Sección Azul
+- **Mapa PDF sin fricción (`src/index.html`):** La sección `#descargar-mapa` ahora ofrece un botón de descarga directa (`download`) del archivo `src/assets/mapa-cartagena-tranquila.pdf`, sin pedir correo ni registro, alineado con la hospitalidad real de Casa Sofía. Bajo el botón, un enlace discreto invita a la bitácora para recibir la versión actualizada de temporada.
+- **Bitácora integrada arriba:** El formulario de la bitácora semanal (Nombre opcional, Correo, Suscribirme y primera capa legal Ley 1581 / RGPD) se trasladó a la sección azul sobre `#234B7A`, conectado a Supabase mediante `src/js/main.js`.
+- **Eliminación de duplicidad:** Se retiró la sección `#newsletter` inferior y el formulario `lead-magnet-form` con su lógica JS, dejando un único punto de conversión.
+- **Estilos (`src/css/styles.css`):** Nuevo bloque `.bitacora-block` con variantes de contraste sobre azul colonial (títulos en blanco, CTA en mango `#E6A82E`, enlaces y primera capa legal legibles) y limpieza de reglas `.newsletter-section` / `.newsletter-card` ya sin uso.
+- **Medición de conversión (`src/js/main.js`):** El botón de descarga emite `mapa_pdf_descargado` (dataLayer/GA4 si existen, evento propio `casa-sofia:event` y registro sin datos personales en la tabla Supabase `download_events`). SQL y consultas documentados en `docs/04-automatizaciones-y-datos.md`. Si la tabla no existe, el registro se desactiva durante la sesión para no repetir peticiones.
+- **Cache-busting:** Los scripts `js/config.js` y `js/main.js` se referencian con `?v=1.7.1` para evitar que el navegador ejecute versiones antiguas en caché.
+
 ## [v1.6.0] — Integración de `modern-web-guidance`, Prompts Móviles Stitch y Limpieza de Repositorio
 - **Nuevo Skill Técnico (`.agent/skills/modern-web-guidance/SKILL.md`):** Incorporados estándares modernos de HTML5 semántico, CSS Baseline, accesibilidad WCAG (objetivos táctiles `44px`, `:focus-visible`) y rendimiento (*Core Web Vitals*) enlazados en `AGENTS.md`.
 - **Biblioteca UI/UX Actualizada (`prompts/figma-stitch-ui.md`):** Añadidos los prompts optimizados para **Google Stitch** tanto en versión **Desktop (`1440px`)** como **Mobile «Modo Calle» (`390px`)**, evitando iconos rotos y alucinaciones geográficas.

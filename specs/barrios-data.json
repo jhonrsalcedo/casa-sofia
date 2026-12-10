@@ -16,9 +16,9 @@
       "paradaClave": "Fritos Parque Lácides Segovia ($4.000 – $8.000 COP)",
       "fichaUrl": "manga.html",
       "memoriaOral": {
-        "narrador": "Don Emiro (78 años)",
-        "titulo": "Cómo era cruzar en tranvía hacia el muelle en los años 50",
-        "duracion": "01:24"
+        "narrador": "Don Emiro (62 años)",
+        "titulo": "Cruzar el Puente Román hacia los muelles de Manga en los años 50",
+        "duracion": "00:34"
       }
     },
     {
@@ -46,16 +46,17 @@
       "paradaClave": "Pescado frito con arroz con coco ($25.000 – $35.000 COP)"
     },
     {
-      "id": "popa",
-      "nombre": "Pie de la Popa",
-      "subtitulo": "La Tradición Oculta",
+      "id": "cabrero",
+      "nombre": "El Cabrero",
+      "subtitulo": "El Refugio de la Laguna",
       "ritmo": "fritos-cafe",
       "etiquetaRitmo": "Fritos & Café de Esquina",
       "seguridad": "Seguridad Alta (8.5/10)",
-      "franjaIdeal": "12:00 PM – 3:00 PM",
-      "taxiJustoCOP": 12000,
-      "taxiTexto": "~$12.000 COP",
-      "paradaClave": "Corrientazo casero bajo almendros ($14.000 – $18.000 COP)"
+      "franjaIdeal": "8:30 AM – 11:00 AM",
+      "taxiJustoCOP": 9000,
+      "taxiTexto": "~$9.000 COP",
+      "paradaClave": "Fritos de esquina y corrientazo local ($4.000 – $22.000 COP)",
+      "fichaUrl": "el-cabrero.html"
     }
   ],
   "rutaHack": {

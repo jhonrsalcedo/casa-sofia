@@ -69,5 +69,18 @@ Copia tus archivos `desktop-home.png` y `mobile-home.png` dentro de `docs/mockup
 ### 2. Conexión de Formularios Reales — Fase 4 (`/plan`)
 Una vez validada la interfaz, conecta los formularios siguiendo `docs/04-automatizaciones-y-datos.md`:
 ```text
-/plan Conecta #lead-magnet-form de @src/index.html y #manga-booking-form de @src/manga.html mediante fetch POST hacia nuestro endpoint de automatización, respetando @AGENTS.md y @docs/DESIGN.md.
+/plan Conecta #lead-magnet-form de @src/index.html y #barrio-booking-form de las fichas de barrio mediante Supabase, respetando @AGENTS.md y @docs/DESIGN.md.
 ```
+
+## Seguridad Git y Protección de Credenciales
+
+Para evitar subir archivos privados o claves sensibles a GitHub:
+
+1. **Archivos ignorados (`.gitignore`):** `src/js/config.js`, `.env`, `.env.*`, `*.pem`, `*.key`, `*.p12` y `*.sqlite` nunca se rastrean ni se suben. En el repositorio solo vive la plantilla pública `src/js/config.example.js`.
+2. **Solo claves públicas en navegador:** En `src/js/config.js` únicamente se usa la clave pública (`publishable` / `anon`) protegida por políticas RLS en Supabase. **Nunca** coloques claves `service_role`, `sb_secret_`, `sk_live_` ni tokens privados en archivos del frontend.
+3. **Bloqueo automático (`pre-commit`):** El hook local `.git/hooks/pre-commit` inspecciona los archivos preparados (`staged`) antes de cada `git commit` y detiene el commit si detecta `src/js/config.js`, `.env` o patrones de claves privadas.
+4. **Verificación rápida antes de hacer `git push`:**
+   ```bash
+   git status --short
+   git diff --cached --name-only
+   ```

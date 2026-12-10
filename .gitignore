@@ -8,6 +8,10 @@ Icon?
 .env.*
 !.env.example
 src/js/config.js
+*.pem
+*.key
+*.p12
+*.sqlite
 
 # Dependencies & build
 node_modules/

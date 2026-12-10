@@ -7,7 +7,7 @@ Actúa como un estratega senior de marketing digital e investigación de mercado
 ### 1. Contexto de mi proyecto:
 - **Nombre / Idea del proyecto:** Casa Sofía — Cartagena de Barrio, Colombia (con sello secundario "Caleta Sofía" para rutas secretas y guías de bolsillo). Es una plataforma curada de slow travel y anfitrión digital de barrio.
 - **Producto o servicio principal:**
-  1) Directorio editorial gratuito de barrios tradicionales (Manga, Getsemaní Profundo, La Boquilla, Pie de la Popa) y Lead Magnet gratuito ("Mapa PDF Offline de la Cartagena Tranquila" con 12 paradas verificadas y tarifas reales en COP).
+  1) Directorio editorial gratuito de barrios tradicionales (Manga, Getsemaní Profundo, La Boquilla, El Cabrero) y Lead Magnet gratuito ("Mapa PDF Offline de la Cartagena Tranquila" con 12 paradas verificadas y tarifas reales en COP).
   2) Caminatas guiadas íntimas y experiencias comunitarias con anfitriones locales verificados (cupo estricto de máximo 4 personas) y futuras audioguías de memoria oral.
 - **Propuesta de valor (qué nos hace diferentes):** "Experimenta la Cartagena y la Colombia auténtica a tu propio ritmo. Rutas seguras, precios justos en pesos colombianos (COP) y hospitalidad local sin turismo masivo." Eliminamos el sobrecosto, el regateo y el acoso comercial indicando franjas horarias exactas de calma (ej. Centro Histórico a las 6:30 AM o Manga al atardecer) bajo acuerdos de comercio justo con vecinos.
 - **Ubicación / Alcance:** Cartagena de Indias, Colombia. Alcance internacional (principalmente Europa y Norteamérica) y nacional (grandes ciudades de Colombia).

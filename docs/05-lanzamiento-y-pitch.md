@@ -13,7 +13,7 @@
 
 ## 2. Calendario de Contenidos (Primeros 14 Días)
 - **Días 1–3:** Manifiesto *«Viajar despacio, pagar lo justo»* + Reel *«El Centro en Silencio a las 6:30 AM»*.
-- **Días 4–7:** 1 pieza diaria por barrio piloto (*Manga*, *Getsemaní Profundo*, *La Boquilla*, *Pie de la Popa*).
+- **Días 4–7:** 1 pieza diaria por barrio piloto (*Manga*, *Getsemaní Profundo*, *La Boquilla*, *El Cabrero*).
 - **Días 8–10:** Educación de tarifas reales de taxi en `COP` + empuje directo al *Mapa PDF Offline* y a la *Calculadora de Presupuesto Justo*.
 - **Días 11–14:** Presentación de anfitriones locales (*Don Emiro*) y apertura de los 10 primeros cupos piloto.
 

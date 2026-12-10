@@ -26,13 +26,13 @@ Design a modern, award-worthy editorial slow-travel landing page (Desktop 1440px
 - Right (5 cols): Featured card "Barrio Manga: El Refugio Republicano" (4:00 PM – 6:45 PM, ✓ Tranquilidad 9/10, Taxi justo: ~$10.000 COP).
 
 4. VALUE GRID, 4 PILOT NEIGHBORHOODS + DAWN HACK BANNER:
-- 3-column value grid ("Otra forma de caminar Cartagena y sentir Colombia") + 2x2 Bento Grid (Manga, Getsemaní Profundo, La Boquilla, Pie de la Popa) + full-width highlight banner "Ruta Hack · 6:30 AM: El Centro en Silencio".
+- 3-column value grid ("Otra forma de caminar Cartagena y sentir Colombia") + 2x2 Bento Grid (Manga, Getsemaní Profundo, La Boquilla, El Cabrero) + full-width highlight banner "Ruta Hack · 6:30 AM: El Centro en Silencio".
 
 5. INTERACTIVE BAY SAFE MAP & FAIR COP CALCULATOR (8 / 4 SPLIT):
 - Vector map of Cartagena Bay with 4 #C94A38 pins + active detail card + Fair Budget Calculator in COP.
 
 6. ORAL HISTORY, CHRONICLES, LEAD MAGNET (#234B7A) & CLEAN FOOTER (#2B2623):
-- 3-column gallery (Don Emiro 01:24 audio player in #E7DEC8, Clara from España, Mateo from Bogotá), full-width #234B7A Lead Magnet with privacy consent checkbox ("Ley 1581 / RGPD") and #C94A38 CTA button, 4-item FAQ accordion, and #2B2623 footer listing ONLY verified safe routes (Manga, Getsemaní Profundo, La Boquilla, Pie de la Popa, El Centro en Silencio 6:30 AM, San Diego). Do NOT mention Bazurto or La Matuna.
+- 3-column gallery (Don Emiro 01:24 audio player in #E7DEC8, Clara from España, Mateo from Bogotá), full-width #234B7A Lead Magnet with privacy consent checkbox ("Ley 1581 / RGPD") and #C94A38 CTA button, 4-item FAQ accordion, and #2B2623 footer listing ONLY verified safe routes (Manga, Getsemaní Profundo, La Boquilla, El Cabrero, El Centro en Silencio 6:30 AM, San Diego). Do NOT mention Bazurto or La Matuna.
 ```
 
 ## 2. Prompt para Google Stitch — Mobile «Modo Calle» (390px)

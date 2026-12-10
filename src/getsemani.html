@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Getsemaní Profundo: El Arte Vecinal | Casa Sofía — Cartagena de Barrio, Colombia</title>
   <meta name="description" content="Guía a pie por Getsemaní Profundo en Cartagena de Indias, Colombia. Callejón Ancho de 8:00 AM a 11:00 AM, talleres de arte vivo, panadería de barrio y tinto recién colado." />
+  <link rel="canonical" href="https://casasofiacartagena.com/getsemani.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Casa Sofía · Cartagena de Barrio" />
+  <meta property="og:title" content="Getsemaní Profundo: El Arte Vecinal | Casa Sofía" />
+  <meta property="og:description" content="Guía a pie por Getsemaní Profundo en Cartagena de Indias, Colombia. Callejón Ancho de 8:00 AM a 11:00 AM, talleres de arte vivo, panadería de barrio y tinto recién colado." />
+  <meta property="og:url" content="https://casasofiacartagena.com/getsemani.html" />
+  <meta property="og:image" content="https://casasofiacartagena.com/assets/img/getsemani/callejon-banderines.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Getsemaní Profundo: El Arte Vecinal | Casa Sofía" />
+  <meta name="twitter:description" content="Recorrido matinal por Getsemaní Profundo antes del ruido nocturno, con precios justos en COP." />
+  <meta name="twitter:image" content="https://casasofiacartagena.com/assets/img/getsemani/callejon-banderines.webp" />
   <meta name="theme-color" content="#234B7A" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo-oficial.svg" />
@@ -55,10 +67,23 @@
         </svg>
       </a>
       <nav class="hidden lg:flex items-center gap-8" aria-label="Navegación ficha de barrio">
-        <a href="index.html#barrios" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2">← Todos los barrios</a>
-        <a href="#historia" class="text-[14px] font-semibold text-sepia hover:text-indigo-colonial py-2">Historia Viva</a>
-        <a href="#paradas" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2">3 Paradas a Pie</a>
-        <a href="#ficha-practica" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2">Ficha Práctica</a>
+        <div class="relative" id="barrios-dropdown-wrap">
+          <button id="barrios-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="barrios-dropdown-menu" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-sepia hover:text-indigo-colonial transition-colors py-2 min-h-[44px]">
+            <span>Barrios</span>
+            <svg class="w-4 h-4 transition-transform duration-200" id="barrios-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="barrios-dropdown-menu" class="hidden absolute left-0 top-full mt-1.5 w-64 rounded-xl bg-tiza border border-piedra shadow-lg p-2 space-y-1 z-50" role="menu">
+            <a href="index.html#barrios" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-sepia hover:bg-pergamino"><span>← Ver todos los barrios</span><span class="text-[11px] text-tierra">Inicio</span></a>
+            <div class="my-1 border-t border-piedra"></div>
+            <a href="manga.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Barrio Manga</span><span class="text-[11px] text-tierra tabular-nums">4:00 PM</span></a>
+            <a href="getsemani.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold bg-mango-soft/55 text-sepia border border-mango/40"><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cayena shrink-0" aria-hidden="true"></span>Getsemaní Profundo</span><span class="text-[11px] text-tierra tabular-nums">8:00 AM</span></a>
+            <a href="boquilla.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>La Boquilla</span><span class="text-[11px] text-tierra tabular-nums">7:00 AM</span></a>
+            <a href="el-cabrero.html" role="menuitem" class="barrios-menu-item flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>El Cabrero</span><span class="text-[11px] text-tierra tabular-nums">8:30 AM</span></a>
+          </div>
+        </div>
+        <a href="#paradas" class="barrio-sec-link text-[14px] font-semibold text-sepia hover:text-indigo-colonial py-2 transition-colors">3 Paradas a Pie</a>
+        <a href="index.html#mapa-seguro" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2 transition-colors">Mapa Seguro</a>
+        <a href="index.html#calculadora-cop" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2 transition-colors">Tarifas COP</a>
       </nav>
       <div class="flex items-center gap-2.5">
         <a href="#reservar-caminata" class="inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[13px] sm:text-[14px] font-semibold transition-colors">Caminar con anfitrión</a>
@@ -79,8 +104,13 @@
       </div>
       <h1 class="text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.15] tracking-[-0.02em] font-semibold text-sepia max-w-3xl">Getsemaní Profundo: El Arte Vecinal</h1>
       <p class="mt-4 text-[17px] sm:text-[18px] leading-[1.58] text-tierra max-w-[65ch]">Antes de que llegue el ruido nocturno, Getsemaní pertenece a quienes lo habitan. Recorre sus callejones interiores a la hora del primer tinto, cuando las puertas de madera se abren para ventilar los patios.</p>
+      <nav aria-label="Accesos rápidos de la ficha" class="lg:hidden mt-5 flex flex-wrap gap-2">
+        <a href="#historia" class="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-tiza border border-piedra text-[13px] font-semibold text-sepia hover:border-indigo-colonial">Historia Viva</a>
+        <a href="#paradas" class="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-tiza border border-piedra text-[13px] font-semibold text-sepia hover:border-indigo-colonial">3 Paradas a Pie</a>
+        <a href="#ficha-practica" class="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-indigo-colonial/10 border border-indigo-colonial/25 text-[13px] font-semibold text-indigo-colonial">Horarios y Acceso ↓</a>
+      </nav>
       <div data-parallax="0.06" class="parallax-layer editorial-photo-wrap mt-8 rounded-xl border border-piedra h-64 sm:h-80 w-full">
-        <img src="img-casa-sofia/Getsemani/que-ver-en-getsemani_.webp" alt="Callejón colorido con banderines y casas tradicionales en Getsemaní, Cartagena de Indias" class="w-full h-full object-cover" fetchpriority="high" />
+        <img src="assets/img/getsemani/callejon-banderines.webp" alt="Callejón colorido con banderines y casas tradicionales en Getsemaní, Cartagena de Indias" class="w-full h-full object-cover" fetchpriority="high" />
       </div>
     </section>
 
@@ -102,14 +132,51 @@
             <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-indigo-colonial">02 · Itinerario a Pie (Plan Casa Sofía)</span>
             <h2 class="text-[28px] sm:text-[32px] leading-[1.24] font-medium text-sepia">Tres paradas indispensables sin prisa</h2>
             <div class="space-y-5">
-              <div class="editorial-card p-6"><h3 class="text-[20px] font-medium text-sepia">1. Plaza de la Trinidad y Calle del Pozo · <span class="text-tierra tabular-nums text-[15px]">8:15 AM · Entrada libre</span></h3><p class="mt-2 text-[15px] text-tierra">Comienza frente a la iglesia antes de que el sol arrecie, observando cómo abren los puestos de jugos naturales y frutas frescas.</p></div>
               <div class="editorial-card overflow-hidden">
-                <div class="editorial-photo-wrap h-52 w-full border-b border-piedra">
-                  <img src="img-casa-sofia/413cfd3a-b31b-4f7a-9e43-ccd41d852e3f.webp" alt="Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio verde de Getsemaní" class="w-full h-full object-cover" loading="lazy" />
+                <div class="editorial-photo-wrap aspect-[16/9] w-full border-b border-piedra relative" data-carousel="getsemani-trinidad">
+                  <img src="assets/img/getsemani/calle-getsemani-buganvillas.jpg" alt="Calle tradicional de Getsemaní con buganvillas y fachadas coloniales en Cartagena de Indias" class="carousel-slide w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/plaza-trinidad-iglesia.jpg" alt="Iglesia y Plaza de la Trinidad en Getsemaní, Cartagena de Indias" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <button type="button" data-carousel-prev aria-label="Foto anterior de Plaza de la Trinidad" class="absolute left-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">‹</button>
+                  <button type="button" data-carousel-next aria-label="Siguiente foto de Plaza de la Trinidad" class="absolute right-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">›</button>
+                  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tiza/90 border border-piedra">
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-indigo-colonial"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                  </div>
+                </div>
+                <div class="p-6"><h3 class="text-[20px] font-medium text-sepia">1. Plaza de la Trinidad y Calle del Pozo · <span class="text-tierra tabular-nums text-[15px]">8:15 AM · Entrada libre</span></h3><p class="mt-2 text-[15px] text-tierra">Comienza frente a la iglesia antes de que el sol arrecie, observando cómo abren los puestos de jugos naturales y frutas frescas.</p></div>
+              </div>
+              <div class="editorial-card overflow-hidden">
+                <div class="editorial-photo-wrap aspect-[16/9] w-full border-b border-piedra relative" data-carousel="getsemani-callejon">
+                  <img src="assets/img/getsemani/callejon-paraguas-dia.jpg" alt="Callejón de los paraguas de día en Getsemaní, Cartagena de Indias, tranquilo y sin multitudes" class="carousel-slide w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/callejon-ancho-dia.jpg" alt="Callejón Ancho de mañana con banderines y buganvillas en Getsemaní, Cartagena de Indias" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/mural-getsemani-arco.jpg" alt="Mural comunitario afrocaribeño junto a arco colonial en Getsemaní, Cartagena de Indias" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/galeria-arte-muro-getsemani.webp" alt="Cuadros de artistas locales expuestos sobre muro colonial en calle tranquila de Getsemaní" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/cafe-patio-vecinal.webp" alt="Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio verde de Getsemaní" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <button type="button" data-carousel-prev aria-label="Foto anterior del callejón y talleres" class="absolute left-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">‹</button>
+                  <button type="button" data-carousel-next aria-label="Siguiente foto del callejón y talleres" class="absolute right-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">›</button>
+                  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tiza/90 border border-piedra">
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-indigo-colonial"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                  </div>
                 </div>
                 <div class="p-6"><h3 class="text-[20px] font-medium text-sepia">2. Callejón Ancho y talleres de arte vecinal · <span class="text-tierra tabular-nums text-[15px]">9:00 AM · Acceso libre</span></h3><p class="mt-2 text-[15px] text-tierra">Murales pintados por colectivos del barrio, patios interiores llenos de helechos y diálogo directo con pintores y artesanos residentes.</p></div>
               </div>
-              <div class="editorial-card p-6"><h3 class="text-[20px] font-medium text-sepia">3. Panadería de barrio y tinto recién colado · <span class="text-manglar tabular-nums text-[15px]">10:15 AM · $3.500 – $7.000 COP</span></h3><p class="mt-2 text-[15px] text-tierra">Pan de bono tibio, deditos de queso y café negro colado en tela en las esquinas tradicionales hacia la Calle de la Media Luna.</p></div>
+              <div class="editorial-card overflow-hidden">
+                <div class="editorial-photo-wrap aspect-[16/9] w-full border-b border-piedra relative" data-carousel="getsemani-panaderia">
+                  <img src="assets/img/getsemani/tinto-esquina-getsemani.jpg" alt="Vendedor tradicional sirviendo tinto recién colado en termo en una esquina de Cartagena de Indias" class="carousel-slide w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/getsemani/pan-de-bono-barrio.jpg" alt="Pan de bono tibio recién horneado en panadería de barrio en Getsemaní" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <button type="button" data-carousel-prev aria-label="Foto anterior de panadería y tinto" class="absolute left-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">‹</button>
+                  <button type="button" data-carousel-next aria-label="Siguiente foto de panadería y tinto" class="absolute right-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">›</button>
+                  <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tiza/90 border border-piedra">
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-indigo-colonial"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-piedra"></span>
+                  </div>
+                </div>
+                <div class="p-6"><h3 class="text-[20px] font-medium text-sepia">3. Panadería de barrio y tinto recién colado · <span class="text-manglar tabular-nums text-[15px]">10:15 AM · $3.500 – $7.000 COP</span></h3><span class="block mt-1 text-[12.5px] text-tierra tabular-nums" data-cop-min="3500" data-cop-max="7000">≈ $1.00–$2.00 USD · €0.92–€1.84 EUR</span><p class="mt-2 text-[15px] text-tierra">Pan de bono tibio, deditos de queso y café negro colado en tela en las esquinas tradicionales hacia la Calle de la Media Luna.</p></div>
+              </div>
             </div>
           </section>
         </div>
@@ -141,10 +208,10 @@
         <h3 class="text-[24px] font-medium text-sepia">Caminata por Getsemaní (Máx. 4 Personas)</h3>
         <button type="button" onclick="document.getElementById('pilot-booking-modal').classList.add('hidden')" class="w-[44px] h-[44px] rounded-lg border border-piedra">✕</button>
       </div>
-      <form id="barrio-booking-form" class="space-y-3.5">
+      <form id="barrio-booking-form" data-barrio="getsemani" class="space-y-3.5">
         <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <input type="text" name="name" required placeholder="Tu nombre" class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-pergamino border border-piedra text-[14px]" />
-        <input type="email" name="email" required placeholder="tu@correo.com" class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-pergamino border border-piedra text-[14px]" />
+        <input type="text" name="name" maxlength="80" required placeholder="Tu nombre" class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-pergamino border border-piedra text-[14px]" />
+        <input type="email" name="email" maxlength="160" required placeholder="tu@correo.com" class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-pergamino border border-piedra text-[14px]" />
         <label class="flex items-start gap-2.5 text-[12px] text-tierra">
           <input type="checkbox" required class="mt-1" />
           <span>Acepto la <a href="privacidad.html" class="underline font-semibold text-indigo-colonial">Política de Privacidad (Ley 1581 / RGPD)</a>.</span>
@@ -165,25 +232,15 @@
         <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
         <a href="manga.html" class="hover:text-white transition-colors">Manga</a>
         <a href="boquilla.html" class="hover:text-white transition-colors">La Boquilla</a>
-        <a href="pie-de-la-popa.html" class="hover:text-white transition-colors">Pie de la Popa</a>
+        <a href="el-cabrero.html" class="hover:text-white transition-colors">El Cabrero</a>
         <a href="aviso-legal.html" class="hover:text-white transition-colors">Aviso Legal</a>
         <a href="privacidad.html" class="hover:text-white transition-colors">Privacidad</a>
         <a href="politica-cookies.html" class="hover:text-white transition-colors">Cookies</a>
       </nav>
     </div>
   </footer>
-  <script>
-    const bookingForm = document.getElementById('barrio-booking-form');
-    if (bookingForm) {
-      bookingForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (bookingForm.querySelector('input[name="website_url"]').value) return;
-        document.getElementById('booking-confirm').classList.remove('hidden');
-        bookingForm.reset();
-      });
-    }
-  </script>
-  <script src="js/config.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/config.js?v=1.7.0" defer></script>
+  <script src="js/main.js?v=1.7.1" defer></script>
 </body>
 </html>
