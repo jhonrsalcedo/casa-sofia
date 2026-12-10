@@ -119,8 +119,8 @@
         <a href="#cronicas" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial transition-colors py-2">Crónicas</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <a href="#descargar-mapa" class="inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[13px] sm:text-[14px] font-semibold tracking-[0.01em] transition-colors duration-300">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#descargar-mapa" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[13px] sm:text-[14px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors duration-300">
           Mapa Offline Gratis
         </a>
         <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-lg border border-piedra bg-pergamino text-sepia hover:border-indigo-colonial">
@@ -141,6 +141,7 @@
       <a href="#mapa-seguro" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Mapa Seguro de la Bahía</a>
       <a href="#calculadora-cop" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Calculadora de Tarifas Justas (COP)</a>
       <a href="#cronicas" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Bitácora Viva &amp; Audio Don Emiro</a>
+      <a href="#descargar-mapa" class="mobile-nav-link mt-2 flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-indigo-colonial text-white text-[14px] font-semibold">Descargar Mapa Offline Gratis</a>
     </nav>
   </header>
 
@@ -149,8 +150,8 @@
     <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-20 lg:pt-16 lg:pb-28">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7 flex flex-col items-start">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.05em]">
-            Cartagena de Indias, Colombia · Ritmo sin prisa
+          <span class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-mango text-sepia text-[10.5px] sm:text-[12px] font-bold uppercase tracking-[0.03em] sm:tracking-[0.05em] whitespace-nowrap">
+            Cartagena de Indias · Ritmo sin prisa
           </span>
           <h1 class="mt-6 text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.15] tracking-[-0.02em] font-semibold text-sepia">
             La Cartagena que vive más allá de la muralla y las postales.
@@ -187,9 +188,9 @@
 
         <div class="lg:col-span-5 relative">
           <article id="hero-featured-card" data-parallax="0.05" class="parallax-layer editorial-card scene-fade p-5 sm:p-6 relative z-10 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-3.5">
-              <span id="featured-window" class="inline-flex items-center px-3 py-1 rounded-full bg-mango text-sepia text-[12px] font-bold uppercase tracking-[0.04em] tabular-nums">Bienvenida · Cartagena de Indias</span>
-              <span id="featured-zone" class="text-[12px] font-semibold text-tierra">Bahía &amp; Barrios</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <span id="featured-window" class="inline-flex items-center px-3 py-1 rounded-full bg-mango text-sepia text-[11.5px] font-bold uppercase tracking-[0.04em] tabular-nums whitespace-nowrap">Cartagena de Indias</span>
+              <span id="featured-zone" class="text-[12px] font-semibold text-tierra whitespace-nowrap">Bahía &amp; Barrios</span>
             </div>
             <div class="editorial-photo-wrap rounded-lg h-64 w-full">
               <img id="featured-image" data-parallax-img="0.07" src="assets/img/centro/torre-reloj-amanecer.webp" alt="Vista panorámica de la Torre del Reloj, la muralla y la bahía de Cartagena de Indias al amanecer" class="parallax-photo w-full h-full object-cover" fetchpriority="high" />
@@ -339,7 +340,7 @@
         <article data-rhythm="fritos-cafe" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
             <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
-              <img data-parallax-img="0.06" src="assets/img/el-cabrero/parque-apolo-panoramica.jpg" alt="Vista panorámica de El Cabrero entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <img data-parallax-img="0.06" src="assets/img/el-cabrero/parque-apolo-panoramica.webp" alt="Vista panorámica de El Cabrero entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero" class="parallax-photo w-full h-full object-cover" loading="lazy" />
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Ruta vecinal verificada</span>
             </div>
             <div class="p-7 pb-0">
@@ -401,7 +402,7 @@
             </div>
             <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Seleccionar barrio en el mapa">
               <button type="button" data-map-btn="manga" onclick="selectMapPoint('manga')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-indigo-colonial text-white border border-indigo-colonial transition-colors">★ Barrio Manga</button>
-              <button type="button" data-map-btn="getsemani" onclick="selectMapPoint('getsemani')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">Getsemaní (AM)</button>
+              <button type="button" data-map-btn="getsemani" onclick="selectMapPoint('getsemani')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">Getsemaní</button>
               <button type="button" data-map-btn="cabrero" onclick="selectMapPoint('cabrero')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">El Cabrero</button>
               <button type="button" data-map-btn="boquilla" onclick="selectMapPoint('boquilla')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-tiza text-sepia border border-piedra hover:border-indigo-colonial transition-colors">La Boquilla</button>
             </div>
@@ -414,9 +415,9 @@
 
           <aside id="map-detail-card" class="scene-fade lg:col-span-4 bg-pergamino border border-piedra rounded-xl p-6 sm:p-7 flex flex-col justify-between" aria-live="polite">
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span id="map-detail-badge" class="px-3 py-1 rounded-full bg-mango text-sepia text-[11px] font-bold uppercase tracking-[0.04em]">Brisa &amp; Calma</span>
-                <span id="map-detail-safety" class="text-[12px] font-bold text-manglar">✓ Ruta vecinal verificada</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="map-detail-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-mango text-sepia text-[10.5px] font-bold uppercase tracking-[0.04em] whitespace-nowrap">Brisa &amp; Calma</span>
+                <span id="map-detail-safety" class="text-[11.5px] font-bold text-manglar whitespace-nowrap">✓ Ruta vecinal verificada</span>
               </div>
               <h3 id="map-detail-title" class="mt-4 text-[24px] leading-[1.25] font-medium text-sepia">Barrio Manga · Av. Miramar</h3>
               <p id="map-detail-desc" class="mt-3 text-[15px] leading-[1.58] text-tierra">Camina por el sendero peatonal arbolado frente a la bahía a las 5:15 PM, admira la arquitectura mudéjar de Casa Román y disfruta el atardecer sin vendedores ambulantes.</p>
@@ -450,7 +451,7 @@
                   <div class="relative">
                     <select id="calc-barrio" class="appearance-none w-full min-h-[44px] pl-3.5 pr-9 py-2.5 rounded-lg bg-tiza border border-piedra text-[13.5px] font-semibold text-sepia focus:outline-none focus:border-indigo-colonial">
                       <option value="manga">Barrio Manga (Tarde)</option>
-                      <option value="getsemani">Getsemaní (AM)</option>
+                      <option value="getsemani">Getsemaní (Mañana)</option>
                       <option value="boquilla">La Boquilla (Manglar)</option>
                       <option value="cabrero">El Cabrero (Parque &amp; Laguna)</option>
                     </select>
@@ -620,21 +621,21 @@
             <span>¿Es seguro caminar estos barrios por cuenta propia?</span>
             <span class="faq-icon text-indigo-colonial text-xl">+</span>
           </button>
-          <div class="faq-panel hidden px-6 pb-5 pt-1 text-[15px] leading-[1.6] text-tierra border-t border-piedra">Sí, siempre que respetes las franjas horarias recomendadas en cada ficha (por ejemplo, Manga de 4:00 PM a 6:45 PM o Getsemaní entre 8:00 AM y 11:00 AM). Para zonas naturales como los manglares de La Boquilla recomendamos reservar únicamente con nuestros anfitriones locales verificados.</div>
+          <div class="faq-panel text-[15px] leading-[1.6] text-tierra"><div class="faq-panel-inner"><div class="px-6 pb-5 pt-3 border-t border-piedra">Sí, siempre que respetes las franjas horarias recomendadas en cada ficha (por ejemplo, Manga de 4:00 PM a 6:45 PM o Getsemaní entre 8:00 AM y 11:00 AM). Para zonas naturales como los manglares de La Boquilla recomendamos reservar únicamente con nuestros anfitriones locales verificados.</div></div></div>
         </div>
         <div class="editorial-card overflow-hidden">
           <button type="button" aria-expanded="false" class="faq-btn w-full min-h-[56px] px-6 py-4 text-left flex items-center justify-between gap-4 text-[18px] font-serif font-medium text-sepia hover:text-indigo-colonial">
             <span>¿Cómo funcionan las tarifas de referencia en pesos colombianos (COP)?</span>
             <span class="faq-icon text-indigo-colonial text-xl">+</span>
           </button>
-          <div class="faq-panel hidden px-6 pb-5 pt-1 text-[15px] leading-[1.6] text-tierra border-t border-piedra">Publicamos los rangos reales que paga un residente local en taxis y comida de esquina (como ~$10.000 COP desde la Torre del Reloj hasta Manga) y te recordamos acordar siempre la tarifa con el taxista antes de abordar.</div>
+          <div class="faq-panel text-[15px] leading-[1.6] text-tierra"><div class="faq-panel-inner"><div class="px-6 pb-5 pt-3 border-t border-piedra">Publicamos los rangos reales que paga un residente local en taxis y comida de esquina (como ~$10.000 COP desde la Torre del Reloj hasta Manga) y te recordamos acordar siempre la tarifa con el taxista antes de abordar.</div></div></div>
         </div>
         <div class="editorial-card overflow-hidden">
           <button type="button" aria-expanded="false" class="faq-btn w-full min-h-[56px] px-6 py-4 text-left flex items-center justify-between gap-4 text-[18px] font-serif font-medium text-sepia hover:text-indigo-colonial">
             <span>¿Qué diferencia a Casa Sofía de un tour tradicional?</span>
             <span class="faq-icon text-indigo-colonial text-xl">+</span>
           </button>
-          <div class="faq-panel hidden px-6 pb-5 pt-1 text-[15px] leading-[1.6] text-tierra border-t border-piedra">No trabajamos con megáfonos, grupos masivos ni comisiones ocultas. Nuestras rutas fomentan el comercio justo directo con familias y emprendedores de barrio, y nuestras caminatas guiadas tienen un cupo estricto de máximo 4 personas.</div>
+          <div class="faq-panel text-[15px] leading-[1.6] text-tierra"><div class="faq-panel-inner"><div class="px-6 pb-5 pt-3 border-t border-piedra">No trabajamos con megáfonos, grupos masivos ni comisiones ocultas. Nuestras rutas fomentan el comercio justo directo con familias y emprendedores de barrio, y nuestras caminatas guiadas tienen un cupo estricto de máximo 4 personas.</div></div></div>
         </div>
       </div>
     </section>
@@ -657,34 +658,13 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
-    const menuIconOpen = document.getElementById('menu-icon-open');
-    const menuIconClose = document.getElementById('menu-icon-close');
-    if (mobileMenuBtn && mobileNavDrawer) {
-      mobileMenuBtn.addEventListener('click', () => {
-        const isHidden = mobileNavDrawer.classList.contains('hidden');
-        mobileNavDrawer.classList.toggle('hidden');
-        menuIconOpen.classList.toggle('hidden', !isHidden);
-        menuIconClose.classList.toggle('hidden', isHidden);
-        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileNavDrawer.classList.add('hidden');
-          menuIconOpen.classList.remove('hidden');
-          menuIconClose.classList.add('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
 
     const featuredByRhythm = {
-      'todos': { window: 'Bienvenida · Cartagena de Indias', zone: 'Bahía & Barrios', spot: 'Puerta del Reloj & Bahía', title: 'Cartagena de Indias: Más Allá de la Postal', desc: 'Desde la muralla al alba hasta las quintas de Manga, los callejones de Getsemaní y los manglares de La Boquilla. Camina sin prisa, con horarios de calma y tarifas reales.', safety: '✓ 4 barrios + ruta 6:30 AM', taxi: 'Tarifas reales en COP', image: 'assets/img/centro/torre-reloj-amanecer.webp', alt: 'Vista panorámica de la Torre del Reloj, la muralla y la bahía de Cartagena de Indias al amanecer', url: '#barrios', cta: 'Explorar los 4 barrios' },
-      'brisa-calma': { window: 'Brisa & Calma · 7:00 AM – 12:00 PM', zone: 'Costa Norte · Cartagena', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP', image: 'assets/img/boquilla/playa-amanecer.jpg', alt: 'Vista serena de la bahía y costa de Cartagena de Indias al amanecer', url: 'boquilla.html', cta: 'Abrir guía de La Boquilla' },
-      'fritos-cafe': { window: 'Mañana & Tarde · 8:30 AM – 11:00 AM', zone: 'Borde Norte · Cartagena', spot: 'Parque Apolo & Ermita · El Cabrero', title: 'El Cabrero: El Refugio de la Laguna', desc: 'Camina entre el Mar Caribe y la laguna a pasos de Las Bóvedas: Casa Museo Rafael Núñez, Ermita neogótica de 1885 y comida casera a precio de vecino.', safety: '✓ Ruta vecinal verificada', taxi: 'A pie (8 min) o taxi ~$9.000 COP', image: 'assets/img/el-cabrero/parque-apolo-panoramica.jpg', alt: 'Vista panorámica de El Cabrero entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero', url: 'el-cabrero.html', cta: 'Abrir guía de El Cabrero' },
-      'casonas-arte': { window: 'Mañana Vecinal · 8:00 AM – 11:00 AM', zone: 'Arrabal Histórico · Cartagena', spot: 'Callejón Ancho · Getsemaní Profundo', title: 'Getsemaní Profundo: Murales y Dominó', desc: 'Recorre Getsemaní antes del ruido nocturno: talleres de artistas residentes, pan de bono recién horneado y tertulia vecinal en los portales.', safety: '✓ Ruta vecinal verificada', taxi: 'Acceso a pie desde Torre del Reloj', image: 'assets/img/getsemani/cafe-patio-vecinal.webp', alt: 'Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio colonial verde', url: 'getsemani.html', cta: 'Abrir guía de Getsemaní' },
-      'amanecer-sin-gente': { window: 'Ruta Hack · 6:30 AM – 8:30 AM', zone: 'Ciudad Amurallada · Cartagena', spot: 'Puerta del Reloj & San Diego', title: 'El Centro en Silencio al Amanecer', desc: 'Camina la Calle de la Inquisición vacía a las 6:30 AM, observa a las palenqueras acomodar sus frutas con calma y toma tinto recién colado antes de que lleguen las multitudes.', safety: '✓ Calma absoluta al alba', taxi: 'Entrada directa a pie', image: 'assets/img/centro/palenquera-amanecer.webp', alt: 'Palenquera acomodando frutas en calle colonial vacía de Cartagena de Indias al amanecer', url: '#ruta-amanecer-banner', cta: 'Ver Ruta Hack 6:30 AM' }
+      'todos': { window: 'Cartagena de Indias', zone: 'Bahía & Barrios', spot: 'Puerta del Reloj & Bahía', title: 'Cartagena de Indias: Más Allá de la Postal', desc: 'Desde la muralla al alba hasta las quintas de Manga, los callejones de Getsemaní y los manglares de La Boquilla. Camina sin prisa, con horarios de calma y tarifas reales.', safety: '✓ 4 barrios + ruta 6:30 AM', taxi: 'Tarifas reales en COP', image: 'assets/img/centro/torre-reloj-amanecer.webp', alt: 'Vista panorámica de la Torre del Reloj, la muralla y la bahía de Cartagena de Indias al amanecer', url: '#barrios', cta: 'Explorar los 4 barrios' },
+      'brisa-calma': { window: '7:00 AM – 12:00 PM', zone: 'La Boquilla · Norte', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP', image: 'assets/img/boquilla/playa-amanecer.jpg', alt: 'Vista serena de la bahía y costa de Cartagena de Indias al amanecer', url: 'boquilla.html', cta: 'Abrir guía de La Boquilla' },
+      'fritos-cafe': { window: '8:30 AM – 11:00 AM', zone: 'El Cabrero · Norte', spot: 'Parque Apolo & Ermita · El Cabrero', title: 'El Cabrero: El Refugio de la Laguna', desc: 'Camina entre el Mar Caribe y la laguna a pasos de Las Bóvedas: Casa Museo Rafael Núñez, Ermita neogótica de 1885 y comida casera a precio de vecino.', safety: '✓ Ruta vecinal verificada', taxi: 'A pie (8 min) o taxi ~$9.000 COP', image: 'assets/img/el-cabrero/parque-apolo-panoramica.webp', alt: 'Vista panorámica de El Cabrero entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero', url: 'el-cabrero.html', cta: 'Abrir guía de El Cabrero' },
+      'casonas-arte': { window: '8:00 AM – 11:00 AM', zone: 'Getsemaní · Centro', spot: 'Callejón Ancho · Getsemaní Profundo', title: 'Getsemaní Profundo: Murales y Dominó', desc: 'Recorre Getsemaní antes del ruido nocturno: talleres de artistas residentes, pan de bono recién horneado y tertulia vecinal en los portales.', safety: '✓ Ruta vecinal verificada', taxi: 'Acceso a pie desde Torre del Reloj', image: 'assets/img/getsemani/cafe-patio-vecinal.webp', alt: 'Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio colonial verde', url: 'getsemani.html', cta: 'Abrir guía de Getsemaní' },
+      'amanecer-sin-gente': { window: '6:30 AM – 8:30 AM', zone: 'Ciudad Amurallada', spot: 'Puerta del Reloj & San Diego', title: 'El Centro en Silencio al Amanecer', desc: 'Camina la Calle de la Inquisición vacía a las 6:30 AM, observa a las palenqueras acomodar sus frutas con calma y toma tinto recién colado antes de que lleguen las multitudes.', safety: '✓ Calma absoluta al alba', taxi: 'Entrada directa a pie', image: 'assets/img/centro/palenquera-amanecer.webp', alt: 'Palenquera acomodando frutas en calle colonial vacía de Cartagena de Indias al amanecer', url: '#ruta-amanecer-banner', cta: 'Ver Ruta Hack 6:30 AM' }
     };
 
     const pills = document.querySelectorAll('.rhythm-pill');
@@ -728,9 +708,9 @@
     const CARTAGENA_ORIGIN = { coords: [10.4236, -75.5493], label: 'Torre del Reloj · Centro (6:30 AM)' };
     const mapPoints = {
       manga: { coords: [10.4139, -75.5378], zoom: 14, shortLabel: '★ Barrio Manga', badge: 'Brisa & Calma', safety: '✓ Ruta vecinal verificada', title: 'Barrio Manga · Av. Miramar', desc: 'Camina por el sendero peatonal arbolado frente a la bahía a las 5:15 PM, admira la arquitectura mudéjar de Casa Román y disfruta el atardecer sin vendedores ambulantes.', hours: '4:00 PM – 6:45 PM', taxi: '~$10.000 COP', food: 'Arepa de huevo en Parque Lácides ($4.000 – $8.000 COP)' },
-      getsemani: { coords: [10.4213, -75.5453], zoom: 15, shortLabel: 'Getsemaní (AM)', badge: 'Casonas & Arte Vivo', safety: '✓ Seguro de mañana', title: 'Getsemaní Profundo · Callejón Ancho', desc: 'Visita entre 8:00 AM y 11:00 AM para conversar con vecinos en sus terrazas, ver murales comunitarios y tomar tinto recién colado antes del ambiente nocturno.', hours: '8:00 AM – 11:00 AM', taxi: 'A pie (5 min Torre del Reloj)', food: 'Pan de bono y tinto de esquina ($3.500 – $7.000 COP)' },
-      cabrero: { coords: [10.4328, -75.5416], zoom: 15, shortLabel: 'El Cabrero', badge: 'Fritos & Café de Esquina', safety: '✓ Ruta vecinal verificada', title: 'El Cabrero · Parque Apolo y Laguna', desc: 'A 8 minutos a pie desde Las Bóvedas, recorre la Casa Museo Rafael Núñez, la Ermita de 1885 y almuerza en fondas locales junto a la laguna (solo de día).', hours: '8:30 AM – 11:00 AM · 4:00 – 6:00 PM', taxi: '~$9.000 COP (o 8 min a pie)', food: 'Fritos de esquina y corrientazo local ($4.000 – $22.000 COP)' },
-      boquilla: { coords: [10.4915, -75.4956], zoom: 13, shortLabel: 'La Boquilla', badge: 'Herencia Afrocaribeña', safety: '✓ Con anfitrión verificado', title: 'La Boquilla · Ciénaga de Juan Polo', desc: 'Recorrido silencioso en canoa de madera sin motor por túneles de manglar guiado por cooperativas de pescadores nativos (requiere reserva previa).', hours: '7:00 AM – 12:00 PM', taxi: '~$22.000 COP', food: 'Pescado frito con arroz con coco ($25.000 – $35.000 COP)' }
+      getsemani: { coords: [10.4213, -75.5453], zoom: 15, shortLabel: 'Getsemaní', badge: 'Casonas & Arte Vivo', safety: '✓ Seguro de mañana', title: 'Getsemaní Profundo · Callejón Ancho', desc: 'Visita entre 8:00 AM y 11:00 AM para conversar con vecinos en sus terrazas, ver murales comunitarios y tomar tinto recién colado antes del ambiente nocturno.', hours: '8:00 AM – 11:00 AM', taxi: 'A pie (5 min Torre del Reloj)', food: 'Pan de bono y tinto de esquina ($3.500 – $7.000 COP)' },
+      cabrero: { coords: [10.4328, -75.5416], zoom: 15, shortLabel: 'El Cabrero', badge: 'Fritos & Café', safety: '✓ Ruta vecinal verificada', title: 'El Cabrero · Parque Apolo y Laguna', desc: 'A 8 minutos a pie desde Las Bóvedas, recorre la Casa Museo Rafael Núñez, la Ermita de 1885 y almuerza en fondas locales junto a la laguna (solo de día).', hours: '8:30 AM – 11:00 AM · 4:00 – 6:00 PM', taxi: '~$9.000 COP (o 8 min a pie)', food: 'Fritos de esquina y corrientazo local ($4.000 – $22.000 COP)' },
+      boquilla: { coords: [10.4915, -75.4956], zoom: 13, shortLabel: 'La Boquilla', badge: 'Brisa & Manglar', safety: '✓ Con anfitrión verificado', title: 'La Boquilla · Ciénaga de Juan Polo', desc: 'Recorrido silencioso en canoa de madera sin motor por túneles de manglar guiado por cooperativas de pescadores nativos (requiere reserva previa).', hours: '7:00 AM – 12:00 PM', taxi: '~$22.000 COP', food: 'Pescado frito con arroz con coco ($25.000 – $35.000 COP)' }
     };
 
     let safeBayMap = null;
@@ -895,16 +875,19 @@
 
     document.querySelectorAll('.faq-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const panel = btn.nextElementSibling, icon = btn.querySelector('.faq-icon'), isOpen = !panel.classList.contains('hidden');
-        document.querySelectorAll('.faq-panel').forEach(p => p.classList.add('hidden'));
-        document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+        const panel = btn.nextElementSibling;
+        const isOpen = panel.classList.contains('is-open');
+        document.querySelectorAll('.faq-panel').forEach(p => p.classList.remove('is-open'));
         document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
-        if (!isOpen) { panel.classList.remove('hidden'); icon.textContent = '−'; btn.setAttribute('aria-expanded', 'true'); }
+        if (!isOpen) {
+          panel.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
       });
     });
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js?v=1.7.0" defer></script>
-  <script src="js/main.js?v=1.7.1" defer></script>
+  <script src="js/main.js?v=1.8.0" defer></script>
 </body>
 </html>

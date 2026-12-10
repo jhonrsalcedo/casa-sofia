@@ -12,11 +12,11 @@
   <meta property="og:title" content="El Cabrero: El Refugio de la Laguna | Casa Sofía" />
   <meta property="og:description" content="Guía a pie por El Cabrero en Cartagena de Indias, Colombia. Casa Museo Rafael Núñez, Ermita neogótica de 1885, Parque Apolo y mesa casera entre el mar y la laguna." />
   <meta property="og:url" content="https://casasofiacartagena.com/el-cabrero.html" />
-  <meta property="og:image" content="https://casasofiacartagena.com/assets/img/el-cabrero/parque-apolo-panoramica.jpg" />
+  <meta property="og:image" content="https://casasofiacartagena.com/assets/img/el-cabrero/parque-apolo-panoramica.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="El Cabrero: El Refugio de la Laguna | Casa Sofía" />
   <meta name="twitter:description" content="A pasos de Las Bóvedas, entre el Mar Caribe y la Laguna del Cabrero: historia republicana y comida casera." />
-  <meta name="twitter:image" content="https://casasofiacartagena.com/assets/img/el-cabrero/parque-apolo-panoramica.jpg" />
+  <meta name="twitter:image" content="https://casasofiacartagena.com/assets/img/el-cabrero/parque-apolo-panoramica.webp" />
   <meta name="theme-color" content="#234B7A" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo-oficial.svg" />
@@ -85,10 +85,26 @@
         <a href="index.html#mapa-seguro" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2 transition-colors">Mapa Seguro</a>
         <a href="index.html#calculadora-cop" class="text-[14px] font-semibold text-tierra hover:text-indigo-colonial py-2 transition-colors">Tarifas COP</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="#reservar-caminata" class="inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 py-2.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[13px] sm:text-[14px] font-semibold transition-colors">Caminar con anfitrión</a>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#reservar-caminata" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-indigo-colonial hover:bg-indigo-deep text-white text-[14px] font-semibold whitespace-nowrap transition-colors">Caminar con anfitrión</a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Abrir menú de navegación" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-lg border border-piedra bg-pergamino text-sepia hover:border-indigo-colonial">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
+    <nav id="mobile-nav-drawer" class="hidden lg:hidden bg-tiza border-b border-piedra px-5 py-4 space-y-1.5" aria-label="Navegación móvil">
+      <a href="index.html" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">← Inicio · Todos los Barrios</a>
+      <div class="pl-3 space-y-1 border-l-2 border-piedra ml-3">
+        <a href="manga.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Barrio Manga</span><span class="text-xs text-tierra tabular-nums">4:00 PM</span></a>
+        <a href="getsemani.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>Getsemaní Profundo</span><span class="text-xs text-tierra tabular-nums">8:00 AM</span></a>
+        <a href="boquilla.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold text-indigo-colonial hover:bg-pergamino"><span>La Boquilla</span><span class="text-xs text-tierra tabular-nums">7:00 AM</span></a>
+        <a href="el-cabrero.html" class="mobile-nav-link flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] font-semibold bg-mango-soft/55 text-sepia border border-mango/40"><span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cayena shrink-0" aria-hidden="true"></span>El Cabrero</span><span class="text-xs text-tierra tabular-nums">8:30 AM</span></a>
+      </div>
+      <a href="index.html#mapa-seguro" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Mapa Seguro de la Bahía</a>
+      <a href="index.html#calculadora-cop" class="mobile-nav-link flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-semibold text-sepia hover:bg-pergamino">Calculadora de Tarifas Justas (COP)</a>
+      <a href="#reservar-caminata" class="mobile-nav-link mt-2 flex items-center justify-center min-h-[44px] px-4 rounded-lg bg-indigo-colonial text-white text-[14px] font-semibold">Caminar con anfitrión local</a>
+    </nav>
   </header>
 
   <main class="pt-[72px]">
@@ -110,7 +126,7 @@
         <a href="#ficha-practica" class="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-indigo-colonial/10 border border-indigo-colonial/25 text-[13px] font-semibold text-indigo-colonial">Horarios y Taxi ↓</a>
       </nav>
       <div data-parallax="0.06" class="parallax-layer editorial-photo-wrap mt-8 rounded-xl border border-piedra h-64 sm:h-80 w-full">
-        <img src="assets/img/el-cabrero/parque-apolo-panoramica.jpg" alt="Vista panorámica de El Cabrero en Cartagena de Indias entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero" class="w-full h-full object-cover" fetchpriority="high" />
+        <img src="assets/img/el-cabrero/parque-apolo-panoramica.webp" alt="Vista panorámica de El Cabrero en Cartagena de Indias entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero" class="w-full h-full object-cover" fetchpriority="high" />
       </div>
     </section>
 
@@ -147,7 +163,7 @@
               <div class="editorial-card overflow-hidden">
                 <div class="editorial-photo-wrap aspect-[16/9] w-full border-b border-piedra relative" data-carousel="cabrero-laguna">
                   <img src="assets/img/el-cabrero/laguna-y-mesa-local.webp" alt="Borde de la Laguna del Cabrero y mesa casera con arroz con coco, patacón y jugo de corozo en Cartagena de Indias" class="carousel-slide w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
-                  <img src="assets/img/el-cabrero/parque-apolo-panoramica.jpg" alt="Panorámica aérea de El Cabrero mostrando el Parque Apolo entre el Mar Caribe y la Laguna del Cabrero" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <img src="assets/img/el-cabrero/fritos-esquina-cabrero.webp" alt="Fritos tradicionales cartageneros en esquina de El Cabrero: arepa de huevo, carimañola, empanadas y jugo de corozo bajo almendros" class="carousel-slide hidden w-full h-full object-cover transition-opacity duration-300" loading="lazy" />
                   <button type="button" data-carousel-prev aria-label="Foto anterior de la laguna y mesa local" class="absolute left-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">‹</button>
                   <button type="button" data-carousel-next aria-label="Siguiente foto de la laguna y mesa local" class="absolute right-3 top-1/2 -translate-y-1/2 w-[44px] h-[44px] rounded-full bg-tiza/90 hover:bg-tiza border border-piedra text-sepia flex items-center justify-center shadow-sm transition-colors">›</button>
                   <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tiza/90 border border-piedra">
@@ -225,6 +241,6 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="js/config.js?v=1.7.0" defer></script>
-  <script src="js/main.js?v=1.7.1" defer></script>
+  <script src="js/main.js?v=1.8.0" defer></script>
 </body>
 </html>

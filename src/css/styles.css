@@ -460,4 +460,30 @@ html.has-reveal-js .section-reveal.is-visible {
   font-weight: 600;
 }
 
+/* Acordeón suave Slow Travel para Preguntas Frecuentes */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+
+.faq-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-icon {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+}
+
+.faq-btn[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
 

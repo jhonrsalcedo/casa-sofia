@@ -13,6 +13,33 @@ const supabaseClient =
     : null;
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Menú móvil hamburguesa compartido en portada y fichas de barrio
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+  const menuIconOpen = document.getElementById('menu-icon-open');
+  const menuIconClose = document.getElementById('menu-icon-close');
+  if (mobileMenuBtn && mobileNavDrawer) {
+    const closeMobileMenu = () => {
+      mobileNavDrawer.classList.add('hidden');
+      if (menuIconOpen) menuIconOpen.classList.remove('hidden');
+      if (menuIconClose) menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    };
+    mobileMenuBtn.addEventListener('click', () => {
+      const willOpen = mobileNavDrawer.classList.contains('hidden');
+      mobileNavDrawer.classList.toggle('hidden');
+      if (menuIconOpen) menuIconOpen.classList.toggle('hidden', willOpen);
+      if (menuIconClose) menuIconClose.classList.toggle('hidden', !willOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+  }
+
   // Desplegable accesible «Barrios ▾» compartido en inicio y fichas de barrio
   const barriosBtn = document.getElementById('barrios-dropdown-btn');
   const barriosMenu = document.getElementById('barrios-dropdown-menu');
@@ -38,13 +65,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Carruseles editoriales reutilizables ([data-carousel])
+  // Carruseles editoriales reutilizables ([data-carousel]) con precarga instantánea
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
     const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
     if (slides.length === 0) return;
     let index = 0;
+    let preloaded = false;
+    const preloadSlides = () => {
+      if (preloaded) return;
+      preloaded = true;
+      slides.forEach((s) => {
+        s.removeAttribute('loading');
+        if (s.src) {
+          const loader = new Image();
+          loader.src = s.src;
+        }
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          preloadSlides();
+          io.disconnect();
+        }
+      }, { rootMargin: '300px' });
+      io.observe(carousel);
+    } else {
+      preloadSlides();
+    }
     const showSlide = (next) => {
+      preloadSlides();
       index = (next + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('hidden', i !== index));
       dots.forEach((d, i) => {
