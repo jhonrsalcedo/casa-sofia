@@ -495,6 +495,51 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
 });
 
+// Scrollytelling sutil en fichas de barrio: barra de progreso (2.5px) y aparición escalonada de paradas
+document.addEventListener('DOMContentLoaded', () => {
+  const historiaEl = document.getElementById('historia');
+  const paradasSection = document.getElementById('paradas');
+  if (!historiaEl || !paradasSection) return;
+
+  const bar = document.createElement('div');
+  bar.id = 'cs-reading-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  let progRaf = null;
+  const updateProgress = () => {
+    progRaf = null;
+    const doc = document.documentElement;
+    const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.max(0, Math.min(100, (window.scrollY / scrollable) * 100));
+    bar.style.width = `${pct.toFixed(1)}%`;
+  };
+  const requestProgress = () => {
+    if (progRaf === null) progRaf = window.requestAnimationFrame(updateProgress);
+  };
+  updateProgress();
+  window.addEventListener('scroll', requestProgress, { passive: true });
+  window.addEventListener('resize', requestProgress, { passive: true });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paradaCards = Array.from(paradasSection.querySelectorAll('.editorial-card'));
+  if (!prefersReduced && paradaCards.length > 0 && 'IntersectionObserver' in window) {
+    paradaCards.forEach((card, idx) => {
+      card.classList.add('parada-stagger');
+      card.style.transitionDelay = `${idx * 90}ms`;
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    paradaCards.forEach((card) => io.observe(card));
+  }
+});
+
 // Solicitudes de caminatas piloto por barrio (#barrio-booking-form -> Supabase)
 document.addEventListener('DOMContentLoaded', () => {
   const bookingForm = document.getElementById('barrio-booking-form');

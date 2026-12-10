@@ -486,4 +486,45 @@ html.has-reveal-js .section-reveal.is-visible {
   transform: rotate(45deg);
 }
 
+/* Scrollytelling sutil: barra de progreso, paradas escalonadas y píldoras deslizables */
+#cs-reading-progress {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background-color: var(--cs-secondary);
+  z-index: 45;
+  pointer-events: none;
+  transition: width 90ms linear;
+}
+
+.parada-stagger {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.parada-stagger.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parada-stagger {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.rhythm-pills-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rhythm-pills-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 
