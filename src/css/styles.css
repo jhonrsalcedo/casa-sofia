@@ -527,4 +527,25 @@ html.has-reveal-js .section-reveal.is-visible {
   display: none;
 }
 
+/* Carga suave (Placeholder cálido + Fade-In) para imágenes lazy sin afectar el Hero/LCP */
+.editorial-photo-wrap {
+  background-color: var(--cs-surface-piedra);
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+img[loading="lazy"].is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[loading="lazy"] {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 
