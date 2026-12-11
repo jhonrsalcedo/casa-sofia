@@ -11,12 +11,14 @@
   <meta property="og:type" content="website" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="logo-oficial.svg" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" /></noscript>
   <link rel="stylesheet" href="css/styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -211,7 +213,7 @@
     <section id="el-codigo" class="w-full bg-tiza border-y border-piedra py-20 lg:py-24">
       <div class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-2xl">
-          <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">El Código Casa Sofía · Colombia</span>
+          <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena-dark">El Código Casa Sofía · Colombia</span>
           <h2 class="mt-2 text-[28px] sm:text-[34px] leading-[1.22] font-semibold text-sepia">Otra forma de caminar Cartagena y sentir Colombia</h2>
           <p class="mt-3 text-[16px] leading-[1.55] text-tierra">Desarmamos la trampa del turismo masivo con coordenadas horarias exactas, tarifas transparentes en pesos colombianos y respeto vecinal.</p>
         </div>
@@ -228,7 +230,7 @@
               <h3 class="text-[21px] font-medium text-sepia">Horas exactas de calma</h3>
               <p class="mt-2.5 text-[15px] leading-[1.55] text-tierra">Te indicamos la franja horaria precisa (como entrar al Centro Histórico a las <span class="tabular-nums font-semibold text-sepia">6:30 AM</span>) para disfrutar sin multitudes ni acoso comercial.</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-piedra text-[13px] font-semibold text-cayena">Ventanas verificadas por residentes</div>
+            <div class="mt-6 pt-4 border-t border-piedra text-[13px] font-semibold text-cayena-dark">Ventanas verificadas por residentes</div>
           </div>
           <div class="bg-pergamino/60 border border-piedra rounded-xl p-7 flex flex-col justify-between">
             <div>
@@ -274,8 +276,8 @@
                 <span class="text-right">Taxi justo: <strong class="text-indigo-colonial">~$10.000 COP</strong><span class="block text-[11.5px] font-normal text-tierra" data-cop="10000">≈ $2.86 USD · €2.63 EUR</span></span>
               </div>
               <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-                <span><strong class="text-cayena">Parada clave:</strong> Fritos Parque Lácides ($4.000 – $8.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="4000" data-cop-max="8000">≈ $1.14–$2.29 USD · €1.05–€2.11 EUR</span></span>
-                <a href="manga.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+                <span><strong class="text-cayena-dark">Parada clave:</strong> Fritos Parque Lácides ($4.000 – $8.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="4000" data-cop-max="8000">≈ $1.14–$2.29 USD · €1.05–€2.11 EUR</span></span>
+                <a href="manga.html" aria-label="Abrir ficha de Barrio Manga" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
               </div>
             </div>
           </div>
@@ -302,8 +304,8 @@
                 <span>Acceso: <strong class="text-indigo-colonial">A pie (5 min Torre del Reloj)</strong></span>
               </div>
               <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-                <span><strong class="text-cayena">Parada clave:</strong> Panadería de barrio y tinto ($3.500 – $7.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="3500" data-cop-max="7000">≈ $1.00–$2.00 USD · €0.92–€1.84 EUR</span></span>
-                <a href="getsemani.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+                <span><strong class="text-cayena-dark">Parada clave:</strong> Panadería de barrio y tinto ($3.500 – $7.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="3500" data-cop-max="7000">≈ $1.00–$2.00 USD · €0.92–€1.84 EUR</span></span>
+                <a href="getsemani.html" aria-label="Abrir ficha de Getsemaní Profundo" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
               </div>
             </div>
           </div>
@@ -312,7 +314,7 @@
         <article data-rhythm="brisa-calma" class="neighborhood-card editorial-card overflow-hidden flex flex-col justify-between">
           <div>
             <div class="editorial-photo-wrap h-48 w-full border-b border-piedra">
-              <img data-parallax-img="0.06" src="assets/img/boquilla/playa-amanecer.jpg" alt="Vista serena de la bahía y costa de Cartagena de Indias al amanecer" class="parallax-photo w-full h-full object-cover" loading="lazy" />
+              <img data-parallax-img="0.06" src="assets/img/boquilla/playa-amanecer.webp" alt="Vista serena de la bahía y costa de Cartagena de Indias al amanecer" class="parallax-photo w-full h-full object-cover" loading="lazy" />
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tiza/95 text-manglar text-[11px] font-bold border border-piedra">✓ Con anfitrión verificado</span>
             </div>
             <div class="p-7 pb-0">
@@ -330,8 +332,8 @@
                 <span class="text-right">Taxi justo: <strong class="text-indigo-colonial">~$22.000 COP</strong><span class="block text-[11.5px] font-normal text-tierra" data-cop="22000">≈ $6.29 USD · €5.79 EUR</span></span>
               </div>
               <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-                <span><strong class="text-cayena">Regla clave:</strong> Reservar únicamente con cooperativa local verificada<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5">Almuerzo frente al mar ($25.000–$35.000 COP · <span data-cop-min="25000" data-cop-max="35000">≈ $7.14–$10.00 USD · €6.58–€9.21 EUR</span>)</span></span>
-                <a href="boquilla.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+                <span><strong class="text-cayena-dark">Regla clave:</strong> Reservar únicamente con cooperativa local verificada<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5">Almuerzo frente al mar ($25.000–$35.000 COP · <span data-cop-min="25000" data-cop-max="35000">≈ $7.14–$10.00 USD · €6.58–€9.21 EUR</span>)</span></span>
+                <a href="boquilla.html" aria-label="Abrir ficha de La Boquilla" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
               </div>
             </div>
           </div>
@@ -358,8 +360,8 @@
                 <span class="text-right">Taxi justo: <strong class="text-indigo-colonial">~$9.000 COP</strong><span class="block text-[11.5px] font-normal text-tierra" data-cop="9000">≈ $2.57 USD · €2.37 EUR</span></span>
               </div>
               <div class="p-3 rounded-lg bg-piedra/55 text-[13px] text-sepia flex items-center justify-between gap-3">
-                <span><strong class="text-cayena">Parada clave:</strong> Fritos de esquina y corrientazo local ($4.000 – $22.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="4000" data-cop-max="22000">≈ $1.14–$6.29 USD · €1.05–€5.79 EUR</span></span>
-                <a href="el-cabrero.html" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
+                <span><strong class="text-cayena-dark">Parada clave:</strong> Fritos de esquina y corrientazo local ($4.000 – $22.000 COP)<span class="block text-[11.5px] text-tierra tabular-nums mt-0.5" data-cop-min="4000" data-cop-max="22000">≈ $1.14–$6.29 USD · €1.05–€5.79 EUR</span></span>
+                <a href="el-cabrero.html" aria-label="Abrir ficha de El Cabrero" class="shrink-0 font-bold text-indigo-colonial hover:text-cayena">Abrir ficha →</a>
               </div>
             </div>
           </div>
@@ -389,16 +391,16 @@
     <section id="mapa-seguro" class="w-full bg-tiza border-y border-piedra py-20 lg:py-28">
       <div class="section-reveal max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div class="max-w-2xl mb-12">
-          <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">Coordenadas Verificadas · Cartagena de Indias</span>
+          <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena-dark">Coordenadas Verificadas · Cartagena de Indias</span>
           <h2 class="mt-2 text-[28px] sm:text-[36px] leading-[1.2] font-semibold text-sepia">Mapa Seguro Interactivo de la Bahía</h2>
-          <p class="mt-3 text-[16px] leading-[1.55] text-tierra">Selecciona cada pin en <strong class="text-cayena">Rojo Cayena</strong> para consultar la ventana horaria recomendada, la parada gastronómica local y el rango justo de taxi en pesos colombianos.</p>
+          <p class="mt-3 text-[16px] leading-[1.55] text-tierra">Selecciona cada pin en <strong class="text-cayena-dark">Rojo Cayena</strong> para consultar la ventana horaria recomendada, la parada gastronómica local y el rango justo de taxi en pesos colombianos.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-8 bg-pergamino border border-piedra rounded-xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold text-tierra mb-3">
               <span>Bahía de Cartagena &amp; Zona Norte · Mapa real interactivo</span>
-              <span class="inline-flex items-center gap-1.5 text-cayena"><span class="w-2.5 h-2.5 rounded-full bg-cayena inline-block"></span> Haz clic en un pin o barrio</span>
+              <span class="inline-flex items-center gap-1.5 text-cayena-dark"><span class="w-2.5 h-2.5 rounded-full bg-cayena inline-block"></span> Haz clic en un pin o barrio</span>
             </div>
             <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Seleccionar barrio en el mapa">
               <button type="button" data-map-btn="manga" onclick="selectMapPoint('manga')" class="map-barrio-btn min-h-[44px] px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-indigo-colonial text-white border border-indigo-colonial transition-colors">★ Barrio Manga</button>
@@ -425,7 +427,7 @@
                 <div class="flex justify-between"><span class="text-tierra">Horario de calma:</span><strong id="map-detail-hours" class="text-sepia">4:00 PM – 6:45 PM</strong></div>
                 <div class="flex justify-between"><span class="text-tierra">Taxi justo (COP):</span><strong id="map-detail-taxi" class="text-indigo-colonial">~$10.000 COP</strong></div>
                 <div class="pt-2 border-t border-piedra">
-                  <span class="block text-[12px] font-bold uppercase tracking-[0.04em] text-cayena">Parada recomendada:</span>
+                  <span class="block text-[12px] font-bold uppercase tracking-[0.04em] text-cayena-dark">Parada recomendada:</span>
                   <span id="map-detail-food" class="text-sepia font-medium">Arepa de huevo en Parque Lácides ($4.000 – $8.000 COP)</span>
                 </div>
               </div>
@@ -513,10 +515,10 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <article class="editorial-card p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.05em] text-cayena mb-3"><span>Memoria Oral · Manga</span><span class="tabular-nums" id="audio-duration-badge">00:34</span></div>
+            <div class="flex items-center justify-between text-[12px] font-bold uppercase tracking-[0.05em] text-cayena-dark mb-3"><span>Memoria Oral · Manga</span><span class="tabular-nums" id="audio-duration-badge">00:34</span></div>
             <h3 class="text-[22px] leading-[1.28] font-medium text-sepia">«Cruzar el Puente Román hacia los muelles de Manga en los años 50»</h3>
             <div class="mt-4 p-4 rounded-xl bg-piedra border border-piedra">
-              <audio id="manga-oral-audio" preload="metadata" src="assets/audio/memoria-oral-manga.mp3"></audio>
+              <audio id="manga-oral-audio" preload="none" src="assets/audio/memoria-oral-manga.mp3"></audio>
               <div class="flex items-center gap-3.5">
                 <button id="audio-play-btn" type="button" onclick="toggleAudioDemo()" aria-label="Reproducir o pausar relato de Memoria Oral de Manga" class="w-11 h-11 rounded-full bg-cayena hover:bg-cayena-dark text-white flex items-center justify-center shrink-0 transition-colors">
                   <svg id="audio-icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -612,7 +614,7 @@
     <!-- FAQs -->
     <section id="preguntas" class="section-reveal max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-24">
       <div class="text-center mb-12">
-        <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena">Transparencia y Seguridad</span>
+        <span class="text-[12px] font-bold uppercase tracking-[0.06em] text-cayena-dark">Transparencia y Seguridad</span>
         <h2 class="mt-2 text-[28px] sm:text-[36px] font-semibold text-sepia">Preguntas Frecuentes</h2>
       </div>
       <div class="space-y-4">
@@ -661,7 +663,7 @@
 
     const featuredByRhythm = {
       'todos': { window: 'Cartagena de Indias', zone: 'Bahía & Barrios', spot: 'Puerta del Reloj & Bahía', title: 'Cartagena de Indias: Más Allá de la Postal', desc: 'Desde la muralla al alba hasta las quintas de Manga, los callejones de Getsemaní y los manglares de La Boquilla. Camina sin prisa, con horarios de calma y tarifas reales.', safety: '✓ 4 barrios + ruta 6:30 AM', taxi: 'Tarifas reales en COP', image: 'assets/img/centro/torre-reloj-amanecer.webp', alt: 'Vista panorámica de la Torre del Reloj, la muralla y la bahía de Cartagena de Indias al amanecer', url: '#barrios', cta: 'Explorar los 4 barrios' },
-      'brisa-calma': { window: '7:00 AM – 12:00 PM', zone: 'La Boquilla · Norte', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP', image: 'assets/img/boquilla/playa-amanecer.jpg', alt: 'Vista serena de la bahía y costa de Cartagena de Indias al amanecer', url: 'boquilla.html', cta: 'Abrir guía de La Boquilla' },
+      'brisa-calma': { window: '7:00 AM – 12:00 PM', zone: 'La Boquilla · Norte', spot: 'Ciénaga de Juan Polo · La Boquilla', title: 'La Boquilla: Túneles de Manglar en Canoa', desc: 'Navega en silencio en canoa de madera sin motor junto a pescadores nativos afrocaribeños y almuerza pescado fresco con arroz con coco en patio familiar.', safety: '✓ Con anfitrión verificado', taxi: 'Taxi justo: ~$22.000 COP', image: 'assets/img/boquilla/playa-amanecer.webp', alt: 'Vista serena de la bahía y costa de Cartagena de Indias al amanecer', url: 'boquilla.html', cta: 'Abrir guía de La Boquilla' },
       'fritos-cafe': { window: '8:30 AM – 11:00 AM', zone: 'El Cabrero · Norte', spot: 'Parque Apolo & Ermita · El Cabrero', title: 'El Cabrero: El Refugio de la Laguna', desc: 'Camina entre el Mar Caribe y la laguna a pasos de Las Bóvedas: Casa Museo Rafael Núñez, Ermita neogótica de 1885 y comida casera a precio de vecino.', safety: '✓ Ruta vecinal verificada', taxi: 'A pie (8 min) o taxi ~$9.000 COP', image: 'assets/img/el-cabrero/parque-apolo-panoramica.webp', alt: 'Vista panorámica de El Cabrero entre el Mar Caribe, el Parque Apolo, la Ermita y la Laguna del Cabrero', url: 'el-cabrero.html', cta: 'Abrir guía de El Cabrero' },
       'casonas-arte': { window: '8:00 AM – 11:00 AM', zone: 'Getsemaní · Centro', spot: 'Callejón Ancho · Getsemaní Profundo', title: 'Getsemaní Profundo: Murales y Dominó', desc: 'Recorre Getsemaní antes del ruido nocturno: talleres de artistas residentes, pan de bono recién horneado y tertulia vecinal en los portales.', safety: '✓ Ruta vecinal verificada', taxi: 'Acceso a pie desde Torre del Reloj', image: 'assets/img/getsemani/cafe-patio-vecinal.webp', alt: 'Grupo pequeño de cuatro viajeros compartiendo café colombiano en patio colonial verde', url: 'getsemani.html', cta: 'Abrir guía de Getsemaní' },
       'amanecer-sin-gente': { window: '6:30 AM – 8:30 AM', zone: 'Ciudad Amurallada', spot: 'Puerta del Reloj & San Diego', title: 'El Centro en Silencio al Amanecer', desc: 'Camina la Calle de la Inquisición vacía a las 6:30 AM, observa a las palenqueras acomodar sus frutas con calma y toma tinto recién colado antes de que lleguen las multitudes.', safety: '✓ Calma absoluta al alba', taxi: 'Entrada directa a pie', image: 'assets/img/centro/palenquera-amanecer.webp', alt: 'Palenquera acomodando frutas en calle colonial vacía de Cartagena de Indias al amanecer', url: '#ruta-amanecer-banner', cta: 'Ver Ruta Hack 6:30 AM' }
@@ -886,7 +888,7 @@
       });
     });
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="js/config.js?v=1.7.0" defer></script>
   <script src="js/main.js?v=1.8.0" defer></script>
 </body>
