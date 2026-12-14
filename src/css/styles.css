@@ -548,4 +548,21 @@ img[loading="lazy"].is-loaded {
   }
 }
 
+/* Marco responsivo para Heroes de barrios (evita recorte extremo en pantallas grandes) */
+.barrio-hero-frame {
+  height: 16rem;
+}
+
+@media (min-width: 640px) {
+  .barrio-hero-frame {
+    height: 24rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .barrio-hero-frame {
+    height: 27.5rem;
+  }
+}
+
 
