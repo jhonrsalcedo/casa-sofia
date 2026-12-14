@@ -1,5 +1,12 @@
 # Registro de Versiones (CHANGELOG) — Casa Sofía
 
+## [v1.8.0] — El Cabrero, Tailwind Compilado, PageSpeed 100/97, Heroes HD y README Portafolio
+- **Sustitución estratégica de barrio (`src/el-cabrero.html`):** Reemplazo de *Pie de la Popa* por *El Cabrero: El Refugio de la Laguna* (Casa Museo Rafael Núñez, Ermita neogótica, Parque Apolo y gastronomía de barrio en COP), actualizado en portada, mapa Leaflet, specs y PDF offline (`400 KB`).
+- **Conversión de divisas en vivo y mejoras UX (`src/js/main.js`, `src/*.html`):** Integración de API `open.er-api.com` (`COP` a `USD`/`EUR`) en tarjetas, fichas prácticas y calculadora; menú móvil completo en todas las páginas; barra de lectura *scrollytelling*, acordeón FAQ suavizado y galería fotográfica optimizada en `.webp`.
+- **Rendimiento PageSpeed (`src/css/tailwind.css`):** Compilación estática de Tailwind CSS (`27 KB`), carga progresiva *lazy fade-in* (`380 ms`) y corrección de cabeceras de seguridad CSP/HSTS (`src/_headers`), alcanzando **100/100/100/100 en Escritorio (`0.5 s`)** y **97/100/100/100 en Móvil (`1.1 s`)**.
+- **Heroes HD responsivos y comunidad (`src/assets/img/`, `src/index.html`):** Imágenes `<picture>` en dos resoluciones (`800×450` móvil y `1344×756` `-hd.webp` escritorio) para los 4 barrios, renovación de tarjetas de comunidad (Clara y Mateo) y carrusel de Manga en `.webp` `16:9`.
+- **Supabase y Documentación Portafolio (`README.md`):** Conexión de `pilot_bookings` en las 4 fichas, documentación SQL de `download_events` con `GRANT INSERT` y renovación completa de `README.md` orientado a portafolio profesional con enlace a la demo en vivo.
+
 ## [v1.7.0] — Descarga Libre del Mapa PDF y Bitácora Unificada en la Sección Azul
 - **Mapa PDF sin fricción (`src/index.html`):** La sección `#descargar-mapa` ahora ofrece un botón de descarga directa (`download`) del archivo `src/assets/mapa-cartagena-tranquila.pdf`, sin pedir correo ni registro, alineado con la hospitalidad real de Casa Sofía. Bajo el botón, un enlace discreto invita a la bitácora para recibir la versión actualizada de temporada.
 - **Bitácora integrada arriba:** El formulario de la bitácora semanal (Nombre opcional, Correo, Suscribirme y primera capa legal Ley 1581 / RGPD) se trasladó a la sección azul sobre `#234B7A`, conectado a Supabase mediante `src/js/main.js`.
